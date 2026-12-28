@@ -33,6 +33,7 @@ h1,h2{font-weight:850;font-stretch:112%;line-height:1.05;margin:0;text-wrap:bala
 #halls [aria-pressed=true]{background:#fff;color:var(--ink)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #go{font-size:19px;min-height:56px;padding:0 34px}
+#go:disabled{opacity:1;min-width:210px;font-variant-numeric:tabular-nums}#load{display:grid;gap:7px;max-width:460px;font-size:14px}#load[hidden]{display:none}#load>div{height:8px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}#load i{display:block;height:100%;width:0;border-radius:4px;background:#fff;transition:width .2s}
 small{font-size:13.5px;opacity:.85}
 @media(max-width:760px){#halls{grid-template-columns:repeat(3,minmax(0,1fr))}#title>div{padding:16px;gap:12px}}
 /* hud */
@@ -103,7 +104,13 @@ body[data-text="1"] :is(#task,#prompt,#dlg,#toast,#say,#caps,.bub,#where,#khutba
   <p>Walk around the new library of KNUST and through its seven floors: the IT hub, the restaurant, the shop, the college libraries and the conference room. Choose who you play as and the hall whose colours you wear. You start in front of the entrance on the car park side.</p>
   <div id="sex" role="group" aria-label="Play as"></div>
   <div id="halls" role="group" aria-label="Choose your hall"></div>
-  <div class="row"><button id="go" disabled>Building the mall…</button><small>Fan-made and unofficial. Built from visitors’ photos and videos. The order of the rooms on each floor is partly estimated. Map data: © OpenStreetMap contributors. Terrain heights: NASA SRTM via opentopodata.org. Walking motion: mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.</small></div>
+  <div class="row"><button id="go" disabled>Loading… 0%</button><small>Fan-made and unofficial. Built from visitors’ photos and videos. The order of the rooms on each floor is partly estimated. Map data: © OpenStreetMap contributors. Terrain heights: NASA SRTM via opentopodata.org. Walking motion: mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.</small></div>
+  <div id="load"><div role="progressbar" aria-label="Loading the game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span></span></div>
+  <script>
+  /* LOAD(percent, words): how far the game is, on the button and on the bar; it never goes back. LOAD() takes the bar away. */
+  { const box = document.querySelector('#load'), bar = box.firstElementChild, go = document.querySelector('#go'); let top = 0, shut = false;
+    window.LOAD = (p, words) => { if (shut) return; if (p === undefined) { shut = box.hidden = true; return; } top = Math.max(top, Math.min(99, Math.floor(p))); go.textContent = 'Loading… ' + top + '%'; bar.setAttribute('aria-valuenow', top); bar.firstElementChild.style.width = top + '%'; if (words) box.lastElementChild.textContent = words; }; LOAD(0); }
+  </script>
 </div></div>
 <div id="hud" hidden>
   <div id="task"></div>
@@ -192,14 +199,14 @@ body[data-text="1"] :is(#task,#prompt,#dlg,#toast,#say,#caps,.bub,#where,#khutba
 <!--game files--><script>
 /* Loads the game's files and never waits without end. A file that stops arriving is asked for again, a start that fails is tried once more, and then the page says what is wrong. */
 (() => {
-  const FILES = [["vendor/three.min.js?v=ccabb6c3",669884],["hills.js?v=1651434a",32263],["textures.js?v=74faaf28",31210],["real.js?v=f2002952",40704],["trees.js?v=fd476791",200670],["world.js?v=5763dca7",241289],["signals.js?v=871de624",4796],["town.js?v=47881bf9",112559],["lanes.js?v=4eb3aae1",16292],["landmarks.js?v=e00eb04d",29214],["interiors.js?v=59f3cd63",140998],["rooms.js?v=f0d430ea",385979],["stairs.js?v=ed91e278",31456],["parts.js?v=4836d3b1",3866],["rebuilds.js?v=28cd11ea",514493],["mall.js?v=c8f31dd9",48486],["chem.js?v=bb5fea32",58439],["signs.js?v=4ce150d9",29205],["kic.js?v=9d807c07",150556],["motion.js?v=c6108379",3455],["actors.js?v=4ae65742",5157],["vehicles.js?v=7f537d03",50922],["wings.js?v=b9da9eda",10517],["people.js?v=39c70af8",37951],["street.js?v=8194d463",21577],["places.js?v=3ba0c5cd",1210],["atlas.js?v=bfae83b2",34919],["nav.js?v=a38266e3",15637],["photos.js?v=0fe6b6b2",6871],["vox.js?v=0f639dbd",12140],["minds.js?v=bb703b52",16127],["kicminds.js?v=bfbd2b31",88857],["libminds.js?v=5e9f0b80",48464],["quran.js?v=7e9af304",31592],["friends.js?v=3a3cf1cd",15713],["jummah.js?v=e9e49a48",54816],["wudu.js?v=a4418aa3",19383],["kicday.js?v=c510e2b9",27519],["ease.js?v=c7e38c3b",21130],["vr.js?v=cd4db95e",31463],["life.js?v=880f344f",26631],["prayer.js?v=f6375183",19891],["games.js?v=7f0afbb7",11427],["mallgame.js?v=74158f46",8783],["game.js?v=5ada9f71",299879]], V = 'd202330e', go = document.querySelector('#go'), words = go.textContent, why = document.createElement('p'), S = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} } };
+  const FILES = [["vendor/three.min.js?v=ccabb6c3",669884],["hills.js?v=1651434a",32263],["textures.js?v=74faaf28",31210],["real.js?v=f2002952",40704],["trees.js?v=fd476791",200670],["world.js?v=5763dca7",241289],["signals.js?v=871de624",4796],["town.js?v=47881bf9",112559],["lanes.js?v=4eb3aae1",16292],["landmarks.js?v=e00eb04d",29214],["interiors.js?v=59f3cd63",140998],["rooms.js?v=f0d430ea",385979],["stairs.js?v=ed91e278",31456],["parts.js?v=4836d3b1",3866],["rebuilds.js?v=28cd11ea",514493],["mall.js?v=c8f31dd9",48486],["chem.js?v=bb5fea32",58439],["signs.js?v=4ce150d9",29205],["kic.js?v=9d807c07",150556],["motion.js?v=c6108379",3455],["actors.js?v=4ae65742",5157],["vehicles.js?v=7f537d03",50922],["wings.js?v=b9da9eda",10517],["people.js?v=39c70af8",37951],["street.js?v=8194d463",21577],["places.js?v=3ba0c5cd",1210],["atlas.js?v=bfae83b2",34919],["nav.js?v=a38266e3",15637],["photos.js?v=0fe6b6b2",6871],["vox.js?v=0f639dbd",12140],["minds.js?v=bb703b52",16127],["kicminds.js?v=bfbd2b31",88857],["libminds.js?v=5e9f0b80",48464],["quran.js?v=7e9af304",31592],["friends.js?v=3a3cf1cd",15713],["jummah.js?v=e9e49a48",54816],["wudu.js?v=a4418aa3",19383],["kicday.js?v=c510e2b9",27519],["ease.js?v=c7e38c3b",21130],["vr.js?v=cd4db95e",31463],["life.js?v=880f344f",26631],["prayer.js?v=f6375183",19891],["games.js?v=7f0afbb7",11427],["mallgame.js?v=74158f46",8783],["game.js?v=33ea660b",300475]], V = 'b6b2e3a1', go = document.querySelector('#go'), why = document.createElement('p'), S = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} } };
   why.id = 'goWhy'; why.setAttribute('role', 'status'); why.style.cssText = 'margin:10px 0 0;max-width:36em'; go.closest('.row').after(why); const back = !!S.get('knust-resume'); if (back) document.querySelectorAll('#sex,#halls,#title p:not(#goWhy)').forEach(q => { q.style.display = 'none'; }), why.textContent = 'The game is being updated. You will be back where you were in a moment.';
   const wait = ms => new Promise(r => setTimeout(r, ms)), all = FILES.reduce((n, f) => n + f[1], 0); let got = 0, bad = null, failed = false;
   const BOOT = window.BOOT = {
     v: V, ok() { S.set('knust-again', null); why.textContent = ''; },
-    fail(text) { if (failed) return; failed = true; if (!S.get('knust-again')) { S.set('knust-again', '1'); go.textContent = 'Trying again…'; return void setTimeout(() => location.reload(), 1200); }
+    fail(text) { if (failed) return; failed = true; LOAD(); if (!S.get('knust-again')) { S.set('knust-again', '1'); go.textContent = 'Trying again…'; return void setTimeout(() => location.reload(), 1200); }
       S.set('knust-again', null); why.textContent = text; go.textContent = 'Try again'; go.disabled = false; go.onclick = () => location.reload(); addEventListener('online', () => location.reload(), { once: true }); } };
-  const show = () => { go.textContent = 'Loading the game, ' + Math.min(99, Math.round(got / all * 100)) + ' %'; };
+  const show = () => { LOAD(got / all * 45, 'Fetching the game'); };
   async function get(f, n = 0) { // no bytes for 10 seconds counts as stuck
     const c = new AbortController(); let t, mine = 0; const arm = () => { clearTimeout(t); t = setTimeout(() => c.abort(), 10000); };
     try { arm(); const r = await fetch(f[0] + (n ? '&again=' + n : ''), { signal: c.signal, ...(n ? { cache: 'reload' } : {}) }); if (!r.ok || /html/.test(r.headers.get('content-type') || '')) throw new Error('status ' + r.status);
@@ -210,7 +217,7 @@ body[data-text="1"] :is(#task,#prompt,#dlg,#toast,#say,#caps,.bub,#where,#khutba
   }
   (async () => {
     let text; try { text = await Promise.all(FILES.map(f => get(f))); } catch (e) { return BOOT.fail('The internet connection broke off while the game was loading. Check it, then try again.'); }
-    go.textContent = words; await wait(30); const hear = e => { bad ||= e.error || e.message || 'error'; }; addEventListener('error', hear);
+    LOAD(46, 'Starting the game'); await wait(30); const hear = e => { bad ||= e.error || e.message || 'error'; }; addEventListener('error', hear);
     for (let i = 0; i < FILES.length && !bad; i++) { const s = document.createElement('script'); s.textContent = text[i] + '\n//# sourceURL=' + new URL(FILES[i][0], location.href).href; document.body.append(s); text[i] = ''; }
     removeEventListener('error', hear); if (bad) BOOT.fail(window.NO3D ? 'This browser could not start 3D pictures. Close other tabs with games or videos and try again. If that does not help, open the browser’s settings, look under System for “Use graphics acceleration when available”, turn it on and restart the browser.' : 'The game could not start in this browser. Try again, or use a new version of Chrome, Edge, Firefox or Safari.');
   })();
