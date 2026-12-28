@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>KNUST Library Mall</title>
+<meta name="description" content="Walk through the KNUST Library Mall in 3D: four fronts, seven floors, libraries, restaurant and shop. Fan-made and unofficial.">
+<meta property="og:title" content="KNUST Library Mall"><meta property="og:description" content="Walk through the new library of KNUST in 3D, alone or with friends."><meta property="og:image" content="https://mhobgstudio.github.io/knust-library-mall/preview.jpg">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#12352a;color:#fff;font:600 18px/1.5 system-ui,sans-serif;text-align:center}p{padding:24px}</style>
+</head><body><p id="s" role="status">Opening the Library Mall…</p>
+<script>
+/* This game and KNUST Open World are one piece of software. The page below always comes straight from the campus game's site, so every update reaches both at the same moment.
+   If that site can't be reached, the copy in this repository opens instead. */
+(async () => {
+  const LIVE = 'https://knust-open-world.pages.dev/', COPY = new URL('copy/', location.href).href;
+  const page = async (base, file, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(base + file, { cache: 'no-store', signal: c.signal }), h = r.ok ? await r.text() : ''; if (!h.includes("window.ONLY = 'mall'")) throw 0; return h.replace('<head>', '<head><base href="' + base + '"><link rel="icon" href="' + new URL('icon.svg', location.href).href + '">'); } finally { clearTimeout(t); } };
+  let h; try { h = await page(LIVE, 'mall', 12000); } catch (e) { try { h = await page(COPY, 'mall.html', 30000); } catch (e) { document.querySelector('#s').textContent = 'The game could not be loaded. Check the internet connection and open this page again.'; return; } }
+  document.open(); document.write(h); document.close();
+})();
+</script></body></html>
