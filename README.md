@@ -6,7 +6,9 @@ A 3D walk through the Library Mall (New Library) of KNUST in Kumasi, Ghana. It r
 
 Play: https://mhobgstudio.github.io/knust-library-mall/
 
-You arrive on the car park side and are free to go anywhere: the lower court under the chequered front, the entrance hall, the Self Learning Environment, the restaurant, the KNUST Shop, the IT hub in the basement, the E-Learning Centre, the college libraries and the conference room on the top floor. Menu, Visit lists twelve places and takes you there. The people in the library answer questions about books and study.
+You arrive on the car park side and are free to go anywhere: the lower court under the chequered front, the entrance hall, the Self Learning Environment, the restaurant, the KNUST Shop, the IT hub in the basement, the E-Learning Centre, the college libraries and the conference room on the top floor. Menu, Visit lists twelve places and takes you there, and the map shows them. The people in the library answer questions about books and study.
+
+Drive too: call your own car, take one from the car park, or bring a trotro, bus or fire engine from the garage. Everything else the campus game can do and that fits here is in it: weather, day and night, voices, first person view, VR, car races and hide and seek with friends.
 
 Up to twelve friends can meet in a room: open Menu, Friends, make a room and send the link.
 
@@ -28,7 +30,9 @@ This game is the Library Mall of [KNUST Open World](https://knust-open-world.pag
 | X | Sit down or stand up |
 | Enter, B | Chat with friends, microphone |
 | V | First person view |
-| M | Places in the mall |
+| F | Get in or out of a car |
+| C | Bring your car |
+| M | Map of the mall |
 | P | Google Street View of where you stand |
 | T, G | Skip 3 hours, change the weather |
 | O | Menu |

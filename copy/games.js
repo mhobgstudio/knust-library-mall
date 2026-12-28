@@ -14,7 +14,7 @@ function gStop(why) { const g = GAMES.me; GAMES.me = null; if (GAMES.ball) GAMES
 function gText(t) { let u = GAMES.ui; if (!u) { if (!t) return; u = GAMES.ui = document.createElement('div'); u.id = 'gm'; u.setAttribute('role', 'status'); document.querySelector('#hud').append(u); } if (u.textContent !== t) u.textContent = t; u.hidden = !t; }
 function gBlind(on) { let b = GAMES.dark; if (!b) { if (!on) return; b = GAMES.dark = document.createElement('div'); b.style.cssText = 'position:fixed;inset:0;z-index:4;background:#0a1a12;pointer-events:none'; document.body.append(b); } b.hidden = !on; }
 const gRoster = g => [{ i: GAMES.e.id, n: 'You', gm: g }, ...gPeers(g.id).map(o => ({ i: o.s.i, n: GAMES.e.name(o), gm: o.s.gm, o }))].sort((a, b) => a.i < b.i ? -1 : 1);
-const gRoute = g => { if (g.pts) return g.pts; const r = gRnd(g.sd), l = GSTOPS.map(n => GAMES.e.c.stops.find(s => s.name === n)).filter(Boolean); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return g.pts = l.slice(0, 5); };
+const gRoute = g => { if (g.pts) return g.pts; if (ONE) return g.pts = ONE.race(); const r = gRnd(g.sd), l = GSTOPS.map(n => GAMES.e.c.stops.find(s => s.name === n)).filter(Boolean); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return g.pts = l.slice(0, 5); };
 const gSeeker = g => { const l = gRoster(g); return l[g.sd % l.length].i; };
 const gPlain = g => { if (!g) return null; const { pts, was, pitch, team, bv, nav, ...o } = g; return { ...o, t: Math.floor(o.t) }; };
 function gMark(p, name) { GAMES.e.c.mark(p, name); }
@@ -53,7 +53,7 @@ function gBall(g, c, P, own, dt) {
   gText('Yellow ' + sc[0] + ' : ' + sc[1] + ' Red.  ' + Math.max(0, Math.floor((300 - g.t) / 60)) + ':' + String(Math.max(0, Math.floor(300 - g.t)) % 60).padStart(2, '0') + '.  You are ' + (team ? 'Red' : 'Yellow')); if (own && g.t > 300) gStop('Yellow ' + sc[0] + ', Red ' + sc[1] + '.'); else if (own && !gPeers(g.id).length) gStop('The others have left.');
 }
 function gameActs(acts) {
-  const e = GAMES.e, g = GAMES.me; if (!e) return; if (!g) { const o = [...e.peers().values()].find(o => o.s?.gm && GNAME[o.s.gm.k] && o.s.gm.h === o.s.i && (o.s.gm.ph === 'join' || o.s.gm.k === 'ball') && GAMES.no !== o.s.gm.id); if (o) acts.push(['Z', 'Join: ' + GNAME[o.s.gm.k] + ' with ' + e.name(o), () => gJoin(o)]); return; }
+  const e = GAMES.e, g = GAMES.me; if (!e) return; if (!g) { const o = [...e.peers().values()].find(o => o.s?.gm && GNAME[o.s.gm.k] && !(ONE && o.s.gm.k !== 'hide') && o.s.gm.h === o.s.i && (o.s.gm.ph === 'join' || o.s.gm.k === 'ball') && GAMES.no !== o.s.gm.id); if (o) acts.push(['Z', 'Join: ' + GNAME[o.s.gm.k] + ' with ' + e.name(o), () => gJoin(o)]); return; }
   if (g.k === 'hide' && g.ph === 'seek' && g.sk === e.id) { const o = gPeers(g.id).find(o => !(g.fd || []).includes(o.s.i) && Math.hypot(o.x - e.c.P.x, o.z - e.c.P.z) < 3 && Math.abs(o.y - e.c.P.y) < 2); if (o) acts.push(['E', 'Found you, ' + e.name(o) + '!', () => { (g.fd ||= []).push(o.s.i); e.c.beep(880, .2, 'triangle', .15); e.sync(); }]); }
 }
 const gSecret = o => { const g = GAMES.me; return !!g && g.k === 'hide' && g.ph !== 'join' && !!o.s?.gm && o.s.gm.id === g.id; }; // nobody taking part is shown on the map or with a name during hide and seek
