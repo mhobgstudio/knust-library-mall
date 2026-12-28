@@ -170,7 +170,7 @@ function flyPlayer(c, dt, f, s, up, down) { // W and S set the power, A and D le
 }
 function carY(c) { if (c.t.slim) return Math.max(surfaceY(c.x, c.z), floorAt(c.x, c.z, (c.ly || 0) + .35)); const y = surfaceY(c.x, c.z), d = deckAt(c.x, c.z); return c.fresh ? (c.fresh = 0, y) : d && d < (c.ly || 0) + 1.6 ? Math.max(y, d + .15) : y; }
 const calmMove = matchMedia('(prefers-reduced-motion:reduce)').matches; // people who asked their device for less movement
-function surfaceY(x, z) { const s = surface(x, z); return s === 1 ? .15 : s === 2 ? .1 : .05; }
+function surfaceY(x, z) { const s = surface(x, z); return (s === 1 ? .15 : s === 2 ? .1 : .05) + pitH(x, z); }
 function initCars() {
   const cols = [0xe8e8e6, 0xb9bec3, 0x23262b, 0x7a1f26, 0x24406b, 0x9a8f80, 0xf2f0ea];
   const kerbside = p => { for (const e of [-2.1, 0, 2.1]) { const x = p.x + Math.sin(p.r) * e, z = p.z + Math.cos(p.r) * e, c = roadsAt(x, z); for (let i = 0; i < c.length; i += 2) { const r = c[i], q = c[i + 1]; if (!r.osm && !r.foot && !r.dirt && Math.hypot(q.x - x, q.z - z) < r.w / 2 + (p.t ? -.3 : e ? .4 : 1.5)) return true; } } return false; }; // no parked car on a road or its pavement
