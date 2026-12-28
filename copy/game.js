@@ -1362,7 +1362,7 @@ async function boot(hot) {
     if (hot.car) { const [type, col, mine, x, z, yaw] = hot.car, c = cars.find(c => c.type === type && !c.ai && Math.hypot(c.x - x, c.z - z) < 2.5) || addCar(type, col, 0x141518, x, z, yaw); if (mine) myCar = c; enter(c); }
   const wake = () => { audio(); AC?.resume?.().catch(() => {}); removeEventListener('pointerdown', wake); removeEventListener('keydown', wake); }; addEventListener('pointerdown', wake); addEventListener('keydown', wake); // sound may start only after a touch or a key
   }
-  vrInit({ c: CORE, renderer, scene, cam, clock, size, setQ, summon, q: () => q, playing: () => playing, begin: () => go.click(), hill: hillH, draw: drawView, fp: v => v === undefined ? fp : (fp = v), pose: () => !!(PRAY.on || WUDU.on), away: () => !!(P.car ? !seatedIn(P.car) : PRAY.on || WUDU.on), seat: on => { carView = on ? 1 : 0; },
+  vrInit({ c: CORE, renderer, scene, cam, clock, size, setQ, summon: ONE ? null : summon, q: () => q, playing: () => playing, begin: () => go.click(), hill: hillH, draw: drawView, fp: v => v === undefined ? fp : (fp = v), pose: () => !!(PRAY.on || WUDU.on), away: () => !!(P.car ? !seatedIn(P.car) : PRAY.on || WUDU.on), seat: on => { carView = on ? 1 : 0; },
     world: dt => { EASE.frame?.(); step(dt); camera(dt); }, after: dt => { sky.position.copy(cam.position); hud(dt); cullPlants(); paceShadows(); }, rest: dt => { easePad(dt); netTick(dt); }, less: n => { sun.castShadow = n < 3; if (n > 1) { scene.fog.far = 300; scene.fog.near = 40; } } });
   if (!window.TEST) renderer.setAnimationLoop(frame);
 }
