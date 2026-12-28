@@ -3,7 +3,7 @@
    SEEN: galleries with pipe rails and poles, the pattern of doors and windows of the long block, fins on its west front, open stair hall, washroom block with scattered windows, stairs on the gables, lecture theatre, ramp, walls, yard, sign; inside: laboratory benches, a computer room, a tiled washroom.
    MEASURED: the outline. ESTIMATED: storey height, which room lies where, north front, west wing, link, the theatre and offices inside. */
 const CH = {
-  S: null, H: -3.4, L: -2.15, Y: [-2.15, .75, 4, 7.25], F: 3.25, T: 10.5, rot: .185, B: 62.2 / 15, up: (x, z) => z > 68.4 && x > -31.6 && (x < -21.3 || z > 71.2), // the raised lawn beside the south end: moved out as the owner drew it (28 Dec), edges from the satellite view
+  S: null, H: -3.4, L: -2.15, Y: [-2.15, .75, 4, 7.25], F: 3.25, T: 10.5, rot: .185, B: 62.2 / 15, up: (x, z) => x > -31.6 && z > (x < -15.2 ? 73.5 : 71.2), // the raised lawn beside the south end: both edges as the owner drew them (28 Dec)
   // target level of the ground at (x, z): the low yards, the raised lawn, the ramps
   lev(x, z) {
     const L = CH.L, up = (a, b) => L * (1 - Math.min(1, Math.max(0, (x - a) / (b - a))));
@@ -43,14 +43,14 @@ function chemGround() {
   if (!CH.S || !CH.P.length) return; CH.hill = 1; const S = CH.S, kind = (x, z) => {
     if (x > -58.75 && x < -56.25 && z < 26) return 'paver';
     if (z < -9.4) return 'lawn'; if (x > -7.6) { if (z < 1) return 'slab'; if (z < 5) return x > 11 ? 'paverGrey' : 'paverGrey'; if (x < 11) return z > 35 ? 'lawn' : 'paverGrey'; return z > 29.3 && z < 34.9 ? 'chConc' : 'lawn'; }
-    if (CH.up(x, z)) return 'lawn'; if (x > -18.7) return 'slab'; if (x < -38 && z < 47) return x > -42.6 && z > -1.4 ? 'slab' : 'lawn'; if (z < 1) return 'slab'; if (z < 47) return 'asphalt'; if (x < -42) return 'lawn'; return x < -32 && x > -36.8 ? 'asphalt' : 'paverGrey'; };
+    if (CH.up(x, z)) return 'lawn'; if (x > -18.7 && z < 71.2) return 'slab'; if (x < -38 && z < 47) return x > -42.6 && z > -1.4 ? 'slab' : 'lawn'; if (z < 1) return 'slab'; if (z < 47) return 'asphalt'; if (x < -42) return 'lawn'; return x < -32 && x > -36.8 ? 'asphalt' : 'paverGrey'; };
   const cut = (a, b, l) => { const s = new Set([a, b]); for (let v = Math.ceil(a / 1.25) * 1.25; v < b; v += 1.25) s.add(v); for (const v of l) if (v > a && v < b) s.add(v); return [...s].sort((p, q) => p - q).filter((v, i, c) => !i || v - c[i - 1] > .02); }, out = {};
-  CH.P.forEach(([x0, x1, z0, z1], n) => { const X = cut(x0, x1, [-58.75, -57, -56.25, -46, -44, -42.6, -38, -36.8, -36, -32, -31.6, -21.3, -18.7, -7.6, 9, 11, 21, 22, 26]), Z = cut(z0, z1, [-9.4, -1.4, 1, 5, 20, 29.3, 34.8, 34.9, 35, 36, 47, 68.4, 71.2]);
+  CH.P.forEach(([x0, x1, z0, z1], n) => { const X = cut(x0, x1, [-58.75, -57, -56.25, -46, -44, -42.6, -38, -36.8, -36, -32, -31.6, -18.7, -15.2, -7.6, 9, 11, 21, 22, 26]), Z = cut(z0, z1, [-9.4, -1.4, 1, 5, 20, 29.3, 34.8, 34.9, 35, 36, 47, 71.2, 73.5]);
     for (let i = 0; i < X.length - 1; i++) for (let j = 0; j < Z.length - 1; j++) { const mx = (X[i] + X[i + 1]) / 2, mz = (Z[j] + Z[j + 1]) / 2; if (CH.P.some((r, k) => k < n && mx > r[0] && mx < r[1] && mz > r[2] && mz < r[3])) continue; const k = kind(mx, mz), o = out[k] ||= { p: [], u: [] }, t = M[k].tile || [2, 2], e = .004, v = [[X[i], Z[j]], [X[i], Z[j + 1]], [X[i + 1], Z[j + 1]], [X[i + 1], Z[j]]].map(([x, z]) => { const qx = x + (mx - x) * e, qz = z + (mz - z) * e, [a, b] = S.w(x, z); return [a, CH.drop(qx, qz) + .045, b, x / t[0], z / t[1]]; }); for (const q of [0, 1, 2, 0, 2, 3]) { o.p.push(v[q][0], v[q][1], v[q][2]); o.u.push(v[q][3], v[q][4]); } } });
   for (const [k, o] of Object.entries(out)) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(o.p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(o.u, 2)); g.computeVertexNormals(); push(k, g); }
   // painted bays
   const line = (x, z, w, d) => { const [a, b] = S.w(x, z); push('line', new THREE.BoxGeometry(w, .02, d), new THREE.Matrix4().compose(new THREE.Vector3(a, CH.drop(x, z) + .055, b), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), CH.rot), new THREE.Vector3(1, 1, 1))); };
-  for (let i = 0; i < 10; i++) line(-22, 9.5 + i * 2.8, 5, .1); for (let i = 0; i < 8; i++) { if (i < 6) line(-26, 51.4 + i * 2.8, 4.8, .1); line(-39.3, 51.4 + i * 2.8, 4.8, .1); } for (let i = 0; i < 9; i++) line(-5, 10 + i * 2.8, 4.8, .08);
+  for (let i = 0; i < 10; i++) line(-22, 9.5 + i * 2.8, 5, .1); for (let i = 0; i < 8; i++) { line(-26, 51.4 + i * 2.8, 4.8, .1); line(-39.3, 51.4 + i * 2.8, 4.8, .1); } for (let i = 0; i < 9; i++) line(-5, 10 + i * 2.8, 4.8, .08);
 }
 
 /* a block with rooms on one side of an open gallery. ax 1: rooms run along x and lie towards -z, ax 2: they run along z and lie towards -x. u along the front, v from the front wall into the rooms (the gallery has v < 0) */
@@ -192,7 +192,7 @@ function chemBuild() {
     for (let x = -6.4; x < 21; x += 2.6) for (const z of [34.78, 35.04]) S.box('dark', 1.7, .12, .03, x, x > 13.5 ? .22 : .45, z); for (const x of [-3, 6, 12.5, 18]) S.put('dark', new THREE.CylinderGeometry(.17, .17, .04, 16).rotateX(PI / 2), x, -.35 + Math.max(0, x - 11) * .02, 34.78);
     cap(10.9, 11.1, 5, 29.3, L - .2, .3); cap(11, 23.5, 29.2, 29.4, L - .2, .3); cap(11, 22, 4.9, 5.05, L - .2, .3); cap(11, 21.8, .95, 1.05, L - .2, .05, 'chCr'); cap(-7.75, -7.6, 34.9, 35.1, L - .2, .5);
     for (let i = 0; i < 4; i++) { const z = 1.4 + i * 1.08; S.cyl('white', .07, .07, 1, 22.6, 0, z, 10); S.cyl('red', .075, .075, .3, 22.6, .7, z, 10); S.cyl('red', .075, .075, .25, 22.6, 0, z, 10); hs(.2, .2, 22.6, z, 0, 1.1); }
-    cap(-31.75, -31.6, 68.25, 88, L - .2, .3); cap(-31.75, -21.15, 68.25, 68.4, L - .2, .3); cap(-21.3, -21.15, 68.4, 71.2, L - .2, .3); cap(-21.3, -18.45, 71.05, 71.2, L - .2, .3); cap(20.6, 20.8, 5.3, 5.5, 0, .1);
+    cap(-31.75, -31.6, 73.35, 88, L - .2, .3); cap(-31.75, -15.15, 73.35, 73.5, L - .2, .3); cap(-15.3, -15.15, 71.2, 73.5, L - .2, .3); cap(20.6, 20.8, 5.3, 5.5, 0, .1);
   }
   /* low link to the west wing under a flat roof (estimated), grey canopies beside that wing */
   bx('chCr', -42.6, -34.9, L - .5, L + 3.1, -9.4, -9.2, true); bx('chCr', -42.6, -34.9, L - .5, L + 3.1, -1.6, -1.4, true); bx('chConc', -42.6, -34.9, L + 3.1, L + 3.35, -9.7, -1.1, true); bx('chOc', -42.6, -34.9, L + 3.35, L + 3.7, -1.2, -1.05); bx('chOc', -42.6, -34.9, L + 3.35, L + 3.7, -9.75, -9.6); bx('chDoB', -39.5, -37.9, L, L + 2.2, -1.42, -1.34); for (const x of [-41.4, -36.2]) bx('chGl', x - .6, x + .6, L + 1, L + 2.3, -1.42, -1.36);
@@ -208,9 +208,9 @@ function chemBuild() {
   for (const [a, b, c, d] of [[11.7, 18.8, 65.8, 66], [11.7, 11.9, 66, 69.8], [11.7, 18.8, 69.8, 70], [8, 17, 75.1, 75.3], [8, 8.2, 75.3, 78]]) { bx('chOc', a, b, -.4, .62, c, d); hs(b - a, d - c, (a + b) / 2, (c + d) / 2, -.4, .65); } bx('lawn', 11.9, 18.8, -.3, .52, 66, 69.8, true); bx('chConc', 2.8, 11.7, -.2, .12, 65.4, 65.55); bush(M.hedgeY ? 'hedgeY' : 'chLeaf', 10.9, 66.4, 1, .45); bush(M.hedgeY ? 'hedgeY' : 'chLeaf', 10.9, 67.5, 1, .5); bush(M.hedgeY ? 'hedgeY' : 'chLeaf', 10.8, 68.6, 1, .42);
   for (const [x, z] of [[22.6, 27], [23.5, 52]]) { S.cyl('steelD', .06, .09, 7.4, x, 0, z, 8); S.box('steelD', 1.6, .07, 1, x, 7.4, z, .4); S.box('white', .5, .08, .2, x, 7, z + .5); const [a, b] = S.w(x, z); circles.push({ x: a, z: b, r: .2 }); }
   for (const [x, k] of [[24.6, 'bin' in M ? 'bin' : 'green'], [25.5, 'black2']]) { S.box(k, .6, 1, .6, x, 0, 3.4); hs(.6, .6, x, 3.4, 0, 1.1); }
-  for (const [x, z, r] of [[-5, 11.5, PI / 2], [-5, 14.4, PI / 2], [-5, 23, PI / 2], [-5, 28.8, PI / 2], [-21.8, 14.3, PI / 2], [-21.8, 22.7, PI / 2], [-26, 52.8, PI / 2], [-26, 58.4, PI / 2], [-26, 64, PI / 2], [-39.1, 55.6, PI / 2], [-39.1, 64, PI / 2]]) { const [a, b] = S.w(x, z); parkSpots.push({ x: a, z: b, r: CH.rot + r }); }
+  for (const [x, z, r] of [[-5, 11.5, PI / 2], [-5, 14.4, PI / 2], [-5, 23, PI / 2], [-5, 28.8, PI / 2], [-21.8, 14.3, PI / 2], [-21.8, 22.7, PI / 2], [-26, 52.8, PI / 2], [-26, 58.4, PI / 2], [-26, 66.8, PI / 2], [-39.1, 55.6, PI / 2], [-39.1, 64, PI / 2]]) { const [a, b] = S.w(x, z); parkSpots.push({ x: a, z: b, r: CH.rot + r }); }
   for (const [x, z, k] of [[-28, 63, 1.1], [-40.2, 75.5, 1.1]]) { shadeTree(S, x, z, k); S.box('chOc', 2.2, .3, 2.2, x, L, z); S.box('lawn', 1.9, .06, 1.9, x, L + .28, z); } for (const [x, z, k] of [[18.5, 22, 1], [16.5, 9.5, .8]]) shadeTree(S, x, z, k); S.ground('asphalt', 5, 9, -34.4, 93.6, .08);
-  shape(4, 11, 26, 5, 29); shape(2, -7.6, 11, 1, 35); shape(2, 11, 26, 1, 5); shape(2, 11, 27, 29.4, 34.8); shape(2, -42, -18.7, 1, 47); shape(2, -44, -18.7, 47, 71.2); shape(2, -44, -31.6, 71.2, 90); shape(4, -31.6, -21.3, 68.4, 71.2); shape(4, -31.6, -7.6, 71.2, 90);
+  shape(4, 11, 26, 5, 29); shape(2, -7.6, 11, 1, 35); shape(2, 11, 26, 1, 5); shape(2, 11, 27, 29.4, 34.8); shape(2, -42, -18.7, 1, 47); shape(2, -44, -18.7, 47, 71.2); shape(2, -44, -31.6, 71.2, 90); shape(2, -31.6, -15.2, 71.2, 73.5); shape(4, -31.6, -15.2, 73.5, 90); shape(4, -15.2, -7.6, 71.2, 90);
   S.label('FA Kufuor Building (Chemistry)', -13, 30); S.label('Chemistry lecture theatre', 8, 42); S.label('Chemistry car park', -30, 60);
 
   { const [x, z] = S.w(30, 2); NO_TREES.push([x + OX, z, 7, 8]); const q = S.w(1, 20); NO_TREES.push([q[0] + OX, q[1], 12, 14]); }
