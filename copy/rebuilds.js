@@ -738,7 +738,7 @@ function meccaBridge() {
       S.ground(s > 0 && e < 0 ? 'mbCon' : 'mbPave', 16, 6.6, e * (HL + RL + 8), s * 8.45, .09); S.ground('mbPave', 3.6, 3.7, e * (HL + RL - 1.8), s * 7, .085); for (let i = 0; i < 5; i++) { S.cyl(i % 2 ? 'mbRed' : 'white', .1, .16, .45, e * (HL + RL + 2 + i * 3), .1, s * 5, 4); } }
     rail(-HL, HL, z - s * 1.35, UP + .11, UP + .11, [.38, .72, 1.08], 0); rail(-HL, HL, z + s * 1.35, UP + .11, UP + .11, [.38, .72, 1.08], 0); }
   for (const q of [0, .24]) S.put('mbPipe', new THREE.CylinderGeometry(.1, .1, 15, 10).rotateZ(Math.PI / 2), 0, -.32, 7 + q, 0, .05); S.put('mbPipe', new THREE.CylinderGeometry(.06, .06, 15, 8).rotateZ(Math.PI / 2), 0, -.5, 7.7, 0, .03);
-  for (const e of [-26, 24]) for (let i = 0; i < 8; i++) S.box('white', 3, .012, .5, e, .135, -3.9 + i * 1.1); // zebra crossings either side
+  for (let i = 0; i < 8; i++) S.box('white', 3, .012, .5, -26, .135, -3.9 + i * 1.1); // the zebra crossing west of the bridge; the satellite view shows none on the east side
   S.label('Mecca Road Bridge', 0, 0); G.mecca = S;
 }
 

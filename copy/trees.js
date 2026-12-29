@@ -10,6 +10,6 @@ function realTrees() { // [x, z, height, crown radius] in world metres
 }
 function buildMapped() { // before the surface map is drawn
   for (const [x, z, w, d, r] of PONDS) { const S = siteG(x - OX, z, r); FLATS.push({ x: x - OX, z, w: w + 4, d: d + 4, r }); S.ground('mud', w + 2.6, d + 2.6, 0, 0, .05, 0, 4); S.ground('pond', w, d, 0, 0, .11, 0, 5); for (const s of [-1, 1]) { S.box('mud', w + 1.6, .34, .7, 0, 0, s * (d / 2 + .3)); S.box('mud', .7, .34, d + 1.6, s * (w / 2 + .3), 0, 0); } }
-  for (let i = 0; i < LAMPS.length; i += 3) { const S = siteG(LAMPS[i] - OX, LAMPS[i + 1], LAMPS[i + 2]); S.cyl('steel', .06, .1, 7, 0, 0, 0, 6); S.box('steel', .1, .1, 1.8, 0, 6.9, .8); S.box('lampOn', .3, .1, .8, 0, 6.8, 1.6); circles.push({ x: LAMPS[i] - OX, z: LAMPS[i + 1], r: .15 }); lampPos.push(S.w(0, 1.6)); }
-  for (let i = 0; i < BINS.length; i += 2) { const S = siteG(BINS[i] - OX, BINS[i + 1], 0); S.cyl('bin', .27, .22, .85, 0, .08, 0, 8); circles.push({ x: BINS[i] - OX, z: BINS[i + 1], r: .28 }); }
+  for (let i = 0; i < LAMPS.length; i += 3) { const q = offRoad(LAMPS[i] - OX, LAMPS[i + 1]), S = siteG(...q, LAMPS[i + 2]); S.cyl('steel', .06, .1, 7, 0, 0, 0, 6); S.box('steel', .1, .1, 1.8, 0, 6.9, .8); S.box('lampOn', .3, .1, .8, 0, 6.8, 1.6); circles.push({ x: q[0], z: q[1], r: .15 }); lampPos.push(S.w(0, 1.6)); }
+  for (let i = 0; i < BINS.length; i += 2) { const q = offRoad(BINS[i] - OX, BINS[i + 1]), S = siteG(...q, 0); S.cyl('bin', .27, .22, .85, 0, .08, 0, 8); circles.push({ x: q[0], z: q[1], r: .28 }); }
 }

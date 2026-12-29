@@ -131,11 +131,11 @@ const roads = { // centre lines traced from the Google road map of campus, in ma
   gate: { w: 16, p: [[382, -988], [388, -970], [398, -946], [406, -928], [415.2, -901], [423.7, -874.1], [427.4, -858], [427.8, -842], [424, -827]] },
   ahemfo: { w: 11, p: [[424, -827], [421.6, -821.1], [423.2, -817.2], [449.8, -802.9], [455.9, -776], [489.7, -676], [499.7, -666.7], [500.1, -633], [504.7, -623.9], [508.6, -601], [524.3, -559], [531.1, -525], [532, -488], [536, -473], [531.3, -454], [529.9, -429], [516.9, -386.3], [477, -337], [466.9, -316], [449.1, -302.9], [446.6, -294.2], [425.2, -264], [405.3, -218], [402.1, -147], [390, -127], [391.1, -120], [403, -106], [403, -28], [400.9, -19], [404, -9], [401, 199], [402.7, 241], [395, 250]] },
   andrews: { w: 9, p: [[424, -827], [417, -818], [345, -798], [315, -797.6], [296, -791.4], [250, -750.6], [243.9, -751.3], [237.8, -761], [221, -757.8], [181, -743.7], [126.2, -719.6], [89, -691.7], [75.3, -685.4], [36.2, -649], [15, -625], [3.4, -616.4], [-2.6, -607.9], [-44.4, -574.2], [-86.6, -525.6], [-112.6, -500.9], [-123, -496.3], [-139, -498]] },
-  ayeduase: { w: 10, p: [[-139, -498], [-126.6, -494.6], [-123, -470], [-115, -459.2], [-63.8, -423], [20.9, -353.4], [27.4, -344.8], [47.7, -332.6], [92, -288], [98.1, -277], [120.7, -254.3], [126, -252.4], [141.2, -255.6], [149.2, -244.1], [197.3, -205.6], [204.1, -195.1], [226, -173.8], [246, -170.9], [278, -149.1], [300, -142.6], [322, -129.1], [341, -131], [375, -126.9], [402, -111.7], [410, -115], [420.1, -124.3], [475, -127], [534, -118.6], [559, -107.9], [570, -100.1], [583, -97], [828, 33.1], [862, 37.1], [884, 50.3], [913, 78.3], [1115, 186.2], [1137, 195], [1171.3, 202.4], [1199, 228]] },
+  ayeduase: { w: 10, plain: 1, edge: 1, mid: 2, ax: 'x', walk: [[1, -999, 437], [-1, -999, 437], [1, 818, 1199], [-1, 818, 1166]], p: [[-139, -498], [-126.6, -494.6], [-123, -470], [-115, -459.2], [-63.8, -423], [20.9, -353.4], [27.4, -344.8], [47.7, -332.6], [92, -288], [98.1, -277], [120.7, -254.3], [126, -252.4], [141.2, -255.6], [149.2, -244.1], [197.3, -205.6], [204.1, -195.1], [226, -173.8], [246, -170.9], [278, -149.1], [300, -142.6], [322, -129.1], [341, -131], [375, -126.9], [402, -111.7], [410, -115], [420.1, -124.3], [446.8, -126.6], [493.7, -125.1], [537.9, -117.7], [585, -97.1], [700, -36.3], [814.8, 24.4], [875.9, 57.5], [993.7, 120.4], [1111.5, 183.2], [1137.4, 194.6], [1163.7, 201.3], [1171.3, 202.4], [1199, 228]] },
   prempeh: { w: 22, med: 1, p: [[244, 260], [249, 255], [383, 254], [395, 250]] },
-  duncanson: { w: 9, p: [[395, 250], [406, 245.9], [421, 259.1], [428, 261], [621, 258], [705, 262], [732, 267.9], [798, 289.2], [838, 294], [928, 289.2], [941, 291.6], [972, 287], [1097, 279], [1121, 273.5]] },
-  obeng: { w: 9, p: [[811, 22], [812.7, 28], [793.3, 84], [792.9, 106], [786.3, 118], [784, 137], [782.1, 239], [793.1, 292], [772.3, 350], [774.9, 372], [761.3, 391], [760, 410], [763, 530], [767.1, 572], [772, 584], [771.4, 600], [779.1, 647], [788.4, 680], [807.3, 780], [830, 935], [840, 1004], [852, 1110], [861, 1190], [870, 1240], [876, 1300], [883, 1385]] },
-  ring: { w: 8, p: [[395, 250], [385, 257.1], [390, 267.9], [403.7, 281], [404, 352], [399.6, 384], [380.3, 439], [352.9, 503], [351.3, 526], [336.2, 550], [303, 650], [280.3, 697], [256.3, 723], [251.7, 738], [226, 764], [218, 778], [171.4, 824.3], [136.9, 853.4], [88, 885.7], [29, 912.1], [12, 923.3], [-18, 930.4], [-60, 935]] },
+  duncanson: { w: 9, plain: 1, edge: 1, mid: 1, ax: 'x', walk: [[1, 432, 1130], [-1, 432, 1130]], gutter: [432, 800], p: [[395, 250], [406, 245.9], [421, 259.1], [428, 261], [511, 260], [591, 259.8], [675, 259.1], [707, 261.4], [725, 265.5], [744.3, 271.3], [789.4, 286.7], [812.5, 291.5], [850.6, 291], [926.7, 288.5], [980.5, 286.2], [1034, 283.8], [1064, 283.2], [1097, 281.8], [1109, 281.2], [1121, 273.5]] },
+  obeng: { w: 9, plain: 1, edge: 284, mid: 3, ax: 'z', walk: [[1, 30, 1021], [-1, 30, 257], [-1, 298, 446]], drain: [[1, 30, 262], [-1, 30, 262], [-1, 312, 444]], p: [[814.8, 24.4], [808.8, 38], [788.7, 100.7], [782.8, 130.3], [779.5, 178.9], [778.9, 235], [782.5, 257.4], [789.4, 286.7], [782.4, 309.1], [772, 344], [759.3, 398], [760.5, 444.6], [760.3, 464.2], [761.8, 504], [765.3, 548.2], [781.9, 642.5], [795.4, 706.5], [819.9, 860.1], [829, 917.4], [853.1, 1103.5], [868.2, 1220.2], [875.4, 1283.7], [882.6, 1343.8], [883, 1385]] }, // plain, edge, mid, walk, gutter, drain: what the street pictures show, see collegeRoad()
+  ring: { w: 8, p: [[395, 250], [385, 257.1], [390, 267.9], [400.5, 279], [400.7, 297.8], [400.9, 315.6], [400.4, 346.1], [399.5, 375.1], [396.6, 385.3], [382, 427.7], [359.9, 491.9], [337, 557.5], [315.7, 618.9], [295.6, 673.2], [279.7, 701.1], [262.2, 729.8], [231.1, 771], [207, 796.7], [184.5, 817], [153.7, 842.8], [124.8, 867.2], [88, 888.2], [38.3, 916.8], [14.7, 924.1], [-8, 931.1], [-43.4, 936], [-60, 935]] },
   indece: { w: 8, p: [[221, -179], [221.9, -174], [214.3, -154], [209, -124], [208, -6], [212, -1.1], [235.9, 0.7], [239, 6], [245, 123], [245, 334], [243, 340]] },
   republic: { w: 7, p: [[-54, -73], [-57.9, -29], [-54.9, -25.3], [28, -26.9], [55, -13.3], [67.3, -11.3], [70.1, -3.7], [74, -2], [143, -5], [212, -1]] },
   queens: { w: 7, p: [[72, -2], [69, 3], [71.1, 127], [68.3, 146], [70.1, 188], [74, 196], [70.2, 260], [74, 270], [74.8, 337], [78, 341]] },
@@ -146,7 +146,7 @@ const roads = { // centre lines traced from the Google road map of campus, in ma
   buroburo: { w: 6, p: [[-139, -498], [-152.1, -491.6], [-151.8, -475], [-163.3, -465.6], [-167.7, -456.7], [-195, -454.9], [-235, -421.3], [-252, -390], [-268.7, -337], [-282.7, -319], [-283.7, -286], [-307.2, -260], [-316.3, -240], [-329, -167], [-334.3, -40], [-346, -27.1], [-361, -25.9], [-365.2, -22.9], [-384, 40], [-386, 85], [-384, 145], [-381, 163], [-384.2, 189], [-380, 217], [-374.9, 376], [-370, 380], [-336, 379]] },
   market: { w: 8, p: [[-139, -498], [-157, -491.8], [-176, -494.7], [-210, -507.9], [-257, -533.6], [-263.6, -541], [-264, -553], [-256.6, -565], [-252.7, -581], [-237, -596.7], [-228, -599], [-182, -590.2], [-123, -595], [-97, -591.9], [-81, -593.2], [-44, -575.7], [-36.1, -579], [-13, -600]] },
   chapel: { w: 6, p: [[241, -759], [243.9, -751.3], [274.7, -719], [280.9, -707.3], [294.4, -702.9], [294.7, -694], [302.7, -674], [313, -555], [307.1, -505], [303.1, -495], [302.3, -481], [295.9, -468], [294.7, -455], [276.8, -432], [273, -415], [278, -385], [285, -352], [286, -339], [284, -324], [276, -306], [254, -289], [223, -280]] },
-  darko: { w: 6, p: [[782, 184], [835, 184], [898, 185], [921, 205], [931, 247], [931, 289]] },
+  darko: { w: 6, plain: 1, walk: [], p: [[779.5, 178.9], [852.8, 180.1], [881, 181], [898.6, 181.4], [905, 185.4], [912.6, 194.8], [918.9, 222.7], [923, 250], [926.7, 281.2], [927.5, 288.5]] },
   boateng: { w: 5, p: [[105, -285], [105.6, -320], [97.7, -371], [90.9, -392], [79.9, -409.7], [66, -425], [64, -438]] },
   l0: { w: 5, lane: 1, p: [[838, -966], [844, -972], [845, -977], [860.8, -991.2]] },
   l1: { w: 5, lane: 1, p: [[930, -976], [908, -984], [904.3, -991.4]] },
@@ -265,7 +265,6 @@ const roads = { // centre lines traced from the Google road map of campus, in ma
   l107: { w: 5, lane: 1, p: [[1274, 31], [1269, -20]] },
   l108: { w: 5, lane: 1, p: [[400, -19], [390, -15], [379, -15], [377, -17], [352, -16]] },
   l109: { w: 5, lane: 1, p: [[1109, 25], [1115, -10], [1114, -17]] },
-  l110: { w: 5, lane: 1, p: [[751, -9], [731, 47]] },
   l111: { w: 5, lane: 1, p: [[-507, 119], [-500, 0]] },
   l112: { w: 5, lane: 1, p: [[1103.8, 35.8], [1101, 39], [1101, 58], [1096, 64], [1088, 69], [1069, 70], [1062, 75], [1061, 79]] },
   l113: { w: 5, lane: 1, p: [[1315, 30], [1274, 31]] },
@@ -349,7 +348,9 @@ const roads = { // centre lines traced from the Google road map of campus, in ma
   l193: { w: 5, lane: 1, p: [[-131, 930], [-170, 928], [-175, 926]] },
   l194: { w: 5, lane: 1, p: [[727, 928], [804, 926]] }
 };
+for (const r of Object.values(roads)) { const m = r.p[r.p.length >> 1]; if (r.lane && m[0] > 620 && m[0] < 1130 && m[1] > -60 && m[1] < 960) r.plain = 1; } // lanes between the colleges: plain concrete kerbs
 for (const r of Object.values(roads)) for (const p of r.p) p[0] -= OX;
+const walkAt = (r, s, p, pad = 0) => { if (!r.walk) return !r.lane && !r.one && !r.osm; const v = r.ax === 'z' ? p.z : p.x + OX; return r.walk.some(([e, a, b]) => e === s && v >= a - pad && v <= b + pad); };
 function sampleRoads() {
   roadGrid.map = null;
   for (const r of Object.values(roads)) {
@@ -409,12 +410,12 @@ function onOtherRoad(x, z, self, pad = 0) {
 }
 const YARDS = [[680, 594, 126, 176, .235], [849, 554.3, 152, 37, .187], [844.5, 432.1, 72, 13.5, .12], [887, 441, 20, 34, .12], [688, 440, 70, 110, .185]]; // open yards that lie over a mapped lane: no kerbs across them
 function* buildRoads() {
-  sampleRoads(); roadLevels();
+  sampleRoads(); roadLevels(); walkMats();
   for (const r of Object.values(roads)) { yield;
     const h = r.w / 2, y = r.y0; r.y = y;
     if (r.hw) { const Y = d => p => n6Up(p.x + OX) + y + d; ribbon('asphalt', r.pts, -h, h, Y(0), 8); for (const s of [-1, 1]) ribbon('line', r.pts, s * (h - .3), s * (h - .45), Y(.012), 1); let k = 0; ribbon('line', r.pts, -.08, .08, Y(.012), 1, () => k++ % 3 === 0); shapes.unshift({ cls: 1, road: r }); continue; }
     const edge = (o, top, key, keep = () => true) => { for (const s of [-1, 1]) kerbSide(r.pts, s * o, s, top, keep, 1, key); };
-    if (r.osm) { const Y = r.y0, key = r.foot ? 'paver' : 'asphalt'; r.y = Y; ribbon(key, r.pts, -h, h, Y, r.foot ? 2.4 : 8); edge(h, Y, key);
+    if (r.osm) { const Y = r.y0, key = r.earth ? 'earthW' : r.foot ? r.grey ? 'walkG' : 'paver' : 'asphalt'; r.y = Y; ribbon(key, r.pts, -h, h, Y, r.foot ? r.earth ? 3 : r.grey ? 1.6 : 2.4 : 8); edge(h, Y, key); if (r.earth) { shapes.unshift({ cls: r.foot ? 2 : 1, road: r }); continue; }
       const near = (x, z) => YARDS.some(([X, Z, w, d, c]) => { const a = x + OX - X, b = z - Z; return Math.abs(a * Math.cos(c) - b * Math.sin(c)) < w / 2 + .4 && Math.abs(a * Math.sin(c) + b * Math.cos(c)) < d / 2 + .4; }) || roadsAt(x, z).some((p, i, c) => { if (!(i & 1)) return false; const q = c[i - 1]; return q.osm && q !== r && x > q.bb[0] - 3 && x < q.bb[1] + 3 && z > q.bb[2] - 3 && z < q.bb[3] + 3 && (p.x - x) ** 2 + (p.z - z) ** 2 < (q.w / 2 + 1.2) ** 2; }) || onOtherRoad(x, z, r, r.foot ? 3 : .6), w = r.foot ? .14 : .2, top = Y + (r.foot ? .07 : .1); // plain concrete kerbs, open where another way joins
       for (const s of [-1, 1]) { const ok = r.pts.map(a => !near(a.x - a.tz * h * s, a.z + a.tx * h * s)), at = new Map(r.pts.map((p, i) => [p, ok[i]])), clear = (a, b) => at.get(a) && at.get(b); ribbon('concrete', r.pts, s * h, s * (h + w), top, 0, clear); kerbSide(r.pts, s * h, s, top, clear, -1, 'concrete'); kerbSide(r.pts, s * (h + w), s, top, clear, 1, 'concrete'); }
       shapes.unshift({ cls: r.foot ? 2 : 1, road: r }); continue; }
@@ -422,11 +423,12 @@ function* buildRoads() {
     ribbon('asphalt', r.pts, -h, h, y, 8); edge(h, y, 'asphalt', a => !onMecca(a.x, a.z, 23));
     for (const s of [-1, 1]) {
       const pad = r.lane ? 2.6 : .2, free = new Map(r.pts.map(a => [a, !onOtherRoad(a.x - a.tz * h * s, a.z + a.tx * h * s, r, pad)])), clear = (a, b) => free.get(a) && free.get(b) && !onMecca(a.x, a.z, 23);
-      ribbon('kerb', r.pts, s * h, s * (h + .3), .24, 0, clear); kerbSide(r.pts, s * h, s, .24, clear, -1); kerbSide(r.pts, s * (h + .3), s, .24, clear, 1);
-      if (!r.lane && !r.one) ribbon('paver', r.pts, s * (h + .35), s * (h + 2.8), .066, 2.4, a => !onMecca(a.x, a.z, 23)), kerbSide(r.pts, s * (h + 2.8), s, .066, a => !onMecca(a.x, a.z, 23), 1, 'paver');
+      const K = r.plain ? 'drainL' : 'kerb', T = r.plain ? .2 : .24; ribbon(K, r.pts, s * h, s * (h + .3), T, 0, clear); kerbSide(r.pts, s * h, s, T, clear, -1, K); kerbSide(r.pts, s * (h + .3), s, T, clear, 1, K);
+      if (r.walk) collegeRoad(r, s, h);
+      else if (!r.lane && !r.one) ribbon('paver', r.pts, s * (h + .35), s * (h + 2.8), .066, 2.4, a => !onMecca(a.x, a.z, 23)), kerbSide(r.pts, s * (h + 2.8), s, .066, a => !onMecca(a.x, a.z, 23), 1, 'paver');
     }
     for (const e of [r.pts[0], r.pts[r.pts.length - 1]]) { const g = new THREE.RingGeometry(.02, h + .1, 20, 1); g.userData.bend = 1; siteG(e.x, e.z).put('asphalt', g, 0, y - .004, 0, 0, -Math.PI / 2); } // rounded ends close the joints
-    if (!r.lane && !r.med) ribbon('line', r.pts.map(p => p), -.08, .08, y + .012, 1, (() => { let k = 0; return (a) => k++ % 3 === 0 && !onOtherRoad(a.x, a.z, r, 1); })());
+    if (!r.lane && !r.med && !(r.plain && !r.mid)) ribbon('line', r.pts.map(p => p), -.08, .08, y + .012, 1, (() => { let k = 0; return (a) => (r.mid === 3 ? a.z < 284 : r.mid === 2 ? k++ % 5 < 3 : k++ % 3 === 0) && !onOtherRoad(a.x, a.z, r, 1); })());
     shapes.unshift({ cls: 1, road: r });
   }
   for (const c of RB) {
@@ -434,18 +436,41 @@ function* buildRoads() {
     S.cyl('kerb', q + .3, q + .3, .32, 0, 0, 0, 32); S.cyl('lawn', q, q, .35, 0, 0, 0, 32); circles.push({ x: c.x, z: c.z, r: q, soft: 1 }, { x: c.x, z: c.z, r: 1.8 });
     shapes.push({ cls: 1, cx: c.x, cz: c.z, r: c.r }, { cls: 4, cx: c.x, cz: c.z, r: q });
   }
-  roundaboutLines();
+  roundaboutLines(); collegeCrossings();
   { flat3('hedgeY', 0xb9cf2f); solid('soilR', 0x7a4a33); // the lawn between the two carriageways of the Prempeh II Link: flowering hedges down both sides, a paved crossing opposite the Main Administration
     for (const [a, b] of [[264, 339], [343, 366]]) { const n = Math.round((b - a) / 7.5), l = (b - a) / n; for (let i = 0; i < n; i++) { const m = site(a + (i + .5) * l, 254 + (a + (i + .5) * l < 270 ? .4 : 0)); m.box('lawn', l + .02, .24, 7.6, 0, 0, 0); for (const e of [-1, 1]) { m.box('white', l + .02, .27, .16, 0, 0, e * 3.85); for (let k = 0; k < 8; k++) m.put(k % 3 ? 'hedgeR' in M ? 'hedgeR' : 'hedge' : 'hedge', new THREE.IcosahedronGeometry(.42 + (k * 37 % 5) * .05, 1), -l / 2 + (k + .5) * l / 8, .45, e * 3.2); } } } site(341, 254).box('paver', 4, .2, 7.8, 0, 0, 0);
     // the bed between the two drives of the Library, edged with bright yellow-green hedges
     for (let i = 0; i < 5; i++) { const m = site(207.5 + i * 6.6, 259.8); m.box('soilR', 6.62, .2, 6, 0, 0, 0); for (const e of [-1, 1]) for (let k = 0; k < 7; k++) m.put('hedgeY', new THREE.IcosahedronGeometry(.5 + (k * 31 % 4) * .06, 1), -3 + k * .95, .5, e * 2.7); for (let k = 0; k < 5; k++) m.put('hedge', new THREE.IcosahedronGeometry(.45, 1).scale(1.3, .6, 1.3), -2.6 + k * 1.3 + (i % 2) * .4, .25, (k * 53 % 30) / 10 - 1.5); if (i % 2) { m.cyl('steel', .07, .11, 8, 0, 0, 0, 8); m.box('dark', 1.2, .06, .8, 0, 8.1, 0); } } for (const x of [204, 236.8]) for (let k = 0; k < 6; k++) site(x, 257.3 + k * .98).put('hedgeY', new THREE.IcosahedronGeometry(.52, 1), 0, .5, 0); }
-  { const pts = [[739, -5], [728, 41], [726, 68], [714, 95], [694, 119], [655, 139], [639, 160], [631, 181], [612, 207], [579, 250], [574, 272], [580, 340], [556, 430], [512, 520], [484, 640], [440, 745], [402, 870], [380, 965]].map(p => new THREE.Vector3(p[0] - OX, 0, p[1])), c = new THREE.CatmullRomCurve3(pts), p = c.getSpacedPoints(300); p.forEach((o, i) => { const q = p[Math.min(i + 1, 300)], b = p[Math.max(i - 1, 0)], l = Math.hypot(q.x - b.x, q.z - b.z); o.tx = (q.x - b.x) / l; o.tz = (q.z - b.z) / l; }); buildStream(p); p.forEach(o => shapes.push({ cls: 5, cx: o.x, cz: o.z, r: 5.1 })); }
+  { const pts = [[740.6, -8.6], [739, -5], [728, 41], [726, 68], [714, 95], [694, 119], [655, 139], [639, 160], [631, 181], [612, 207], [579, 250], [574, 272], [580, 340], [556, 430], [512, 520], [484, 640], [440, 745], [402, 870], [380, 965]].map(p => new THREE.Vector3(p[0] - OX, 0, p[1])), c = new THREE.CatmullRomCurve3(pts), p = c.getSpacedPoints(300); p.forEach((o, i) => { const q = p[Math.min(i + 1, 300)], b = p[Math.max(i - 1, 0)], l = Math.hypot(q.x - b.x, q.z - b.z); o.tx = (q.x - b.x) / l; o.tz = (q.z - b.z) / l; }); buildStream(p); p.forEach(o => shapes.push({ cls: 5, cx: o.x, cz: o.z, r: 5.1 })); }
 }
 
 /* ---------- building types ---------- */
 function walkway(S, w, x, z, len, key, roof = 'corrugIn') { // curved tin roof on green posts, from the Republic Hall photo
   for (let i = -len / 2; i <= len / 2; i += 5) for (const s of [-1, 1]) S.box(key, .16, 2.7, .16, x + s * w / 2, 0, z + i);
   const g = new THREE.CylinderGeometry(w * .62, w * .62, len, 14, 1, true, -.95, 1.9), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getY(i) * len / 1.6, u.getX(i) * w / 1.6); S.put(roof, g, x, 2.7 - w * .36, z, 0, -Math.PI / 2, 0);
+}
+/* The roads between the colleges. Which side has a walk and where: OpenStreetMap (December 2026). Grey blocks, plain concrete kerbs, white edge lines, slotted covers over the
+   gutter of Duncanson Road and the open drains of the avenue: Google Street View (2016), looked at and drawn anew. Widths and drain sizes are estimates. */
+function walkMats() {
+  for (const r of Object.values(roads)) if (r.foot) { const m = r.pts[r.pts.length >> 1]; if (m.x + OX > 400 && m.x + OX < 1200 && m.z > -150 && m.z < 960) r.grey = 1; } // grey blocks on every path between the colleges
+  if (M.walkG) return;
+  painted('walkG', [1.6, 1.6], 256, 256, (g, w, q) => { g.fillStyle = '#8f8c84'; g.fillRect(0, 0, w, q); const R = rng(41); for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const c = 128 + R() * 34 | 0; g.fillStyle = `rgb(${c + 6},${c + 3},${c - 4})`; g.fillRect(i * 32 + (j % 2) * 16 + 1, j * 16 + 1, 30, 14); } speckle(g, w, q, 900, ['#77736a', '#b3afa5'], .3, 3); });
+    painted('gutS', [.7, .7], 128, 128, (g, w, q) => { g.fillStyle = '#a09c92'; g.fillRect(0, 0, w, q); speckle(g, w, q, 500, ['#837f75', '#bab6ab'], .4, 3); g.fillStyle = '#2b2a27'; for (const y of [22, 86]) g.fillRect(24, y, 80, 12); g.fillStyle = '#6d6a62'; g.fillRect(0, 0, w, 3); }); solid('drainD', 0x2a2723); solid('drainL', 0xa7a399);
+  painted('earthW', [3, 3], 256, 256, (g, w, q) => { g.fillStyle = '#9b7a58'; g.fillRect(0, 0, w, q); speckle(g, w, q, 1500, ['#7d5f43', '#b49472', '#8a8f5a'], .3, 5); });
+}
+function collegeRoad(r, s, h) {
+  const X = p => r.ax === 'z' ? p.z : p.x + OX, side = (p, o) => [p.x - p.tz * o, p.z + p.tx * o], open = (o, pad) => { const m = new Map(r.pts.map(p => [p, !onOtherRoad(...side(p, o), r, pad)])); return (a, b) => m.get(a) && m.get(b); }, dry = a => !onMecca(a.x, a.z, 23), ok = open(s * (h + 1.6), .1), on = (a, b) => walkAt(r, s, a) && walkAt(r, s, b) && dry(a);
+  const w1 = h + 2.8, gut = r.gutter, inG = a => gut && X(a) > gut[0] && X(a) < gut[1], top = a => .12, walkOn = (a, b) => on(a, b) && ok(a, b);
+  ribbon('walkG', r.pts, s * (h + .3), s * w1, .12, 1.6, (a, b) => walkOn(a, b) && !inG(a)); kerbSide(r.pts, s * w1, s, .12, walkOn, 1, 'drainL');
+  if (gut) { ribbon('gutS', r.pts, s * (h + .3), s * (h + 1), .12, 0, (a, b) => walkOn(a, b) && inG(a)); ribbon('walkG', r.pts, s * (h + 1), s * w1, .12, 1.6, (a, b) => walkOn(a, b) && inG(a)); }
+  if (r.drain) { const o = h + 3.1, free = open(s * (o + .4), .4), d = (a, b) => free(a, b) && r.drain.some(([e, p, q]) => e === s && X(a) > p && X(b) < q); ribbon('drainD', r.pts, s * (o + .1), s * (o + .6), .07, 0, d); for (const q of [o, o + .6]) { ribbon('drainL', r.pts, s * q, s * (q + .12), .13, 0, d); kerbSide(r.pts, s * q, s, .13, d, -1, 'drainL'); kerbSide(r.pts, s * (q + .12), s, .13, d, 1, 'drainL'); } }
+  if (r.edge) { const f = open(s * (h - .3), 1.2), y = r.y0 + .012; ribbon('line', r.pts, s * (h - .36), s * (h - .24), y, 1, (a, b) => f(a, b) && dry(a) && (r.edge === 1 ? r !== roads.duncanson || a.x + OX < 1068 : a.z < r.edge)); }
+}
+function collegeCrossings() { // zebra crossings that OpenStreetMap has and the satellite view shows, and the lines in front of the lights
+  { site(739.6, -8.1, -.487).box('drainL', 15, 2, 2.6, 0, -1.9, 0); const S = site(742, -4, -.52); S.box('walkG', 18, .24, 2.2, 0, -.1, 0); for (const q of [-1.05, 1.05]) S.box('drainL', 18, .12, .14, 0, .14, q); } // slab over the stream on the path beside Ayeduase Road (estimated)
+  const near = (k, x, z) => { let p, d = 1e9; for (const q of roads[k].pts) { const e = Math.hypot(q.x + OX - x, q.z - z); if (e < d) { d = e; p = q; } } return [siteG(p.x, p.z, Math.atan2(p.tx, p.tz)), roads[k]]; }, flat = (S, w, d, x, z, y) => { const g = new THREE.BoxGeometry(w, .012, d); if (Math.max(w, d) > 2.5) g.userData.bend = 1; S.put('line', g, x, y, z); };
+  for (const [k, x, z] of [['obeng', 782.3, 256.6], ['obeng', 784.9, 301.2], ['obeng', 818.8, 854.1], ['duncanson', 504, 260], ['ayeduase', 446.8, -126.6]]) { const [S, r] = near(k, x, z), n = Math.floor((r.w - .8) / 1.05); for (let i = 0; i < n; i++) flat(S, .55, 3, (i - (n - 1) / 2) * 1.05, 0, r.y0 + .014); }
+  for (const [k, x, z, e] of [['duncanson', 767, 279, 1], ['duncanson', 809, 290.8, -1], ['obeng', 781.4, 252, 1], ['obeng', 782.6, 308.5, -1], ['ayeduase', 802, 17.6, 1], ['ayeduase', 829, 32, -1], ['obeng', 807, 43.6, -1]]) { const [S, r] = near(k, x, z), w = r.w / 2 - .5; flat(S, w, .32, -e * (w / 2 + .1), 0, r.y0 + .014); }
 }
 function roundaboutLines() { // from the drone videos: a hatched triangle before every mouth, dashed give-way lines, zebra crossings on the wide roads
   const flat = (S, w, d, x, z, ry, y = .2) => { const g = new THREE.BoxGeometry(w, .012, d); if (Math.max(w, d) > 2.5) g.userData.bend = 1; S.put('line', g, x, y, z, ry); };
@@ -742,7 +767,7 @@ function* faculty() {
   yield; { FLATS.push({ x: 681 - OX, z: 322, w: 52, d: 52, r: .1 }, { x: 1069 - OX, z: 239, w: 42, d: 46, r: .1 }); const pav = (x, z, w, o) => { const S = bld(x, z, w, w, .1 + (o.b ? PI : 0), 1, o.wall, 'rGreen', { hip: w * .5, rh: 2.3, kind: 'office', enter: 1, gen: o.gen || pavilion, bareF: 1, name: o.n }); for (const s of [-1, 1]) { S.box(o.base, .3, 1.1, w + .4, s * (w / 2 + .1), 0, 0); S.box(o.base, w + .4, 1.1, .3, 0, 0, -w / 2 - .1); S.box(o.base, w / 2 - 1.6, 1.1, .3, s * (w / 4 + .8), 0, w / 2 + .1); for (let k = -1; k <= 1; k++) S.box('dark', .1, 1.5, 2.2, s * (w / 2 + .06), 1.3, k * w * .3); } S.box('cream', 2.4, .5, 2.4, 0, 5, 0); S.box('dark', 2.2, .35, 2.2, 0, 5.4, 0); S.put('rGreen', gable(2.4, 2.4, .8, 1.2, .4), 0, 5.75, 0); return S; };
     [[1062, 226], [1078, 231], [1061, 246], [1076, 250]].forEach(([x, z], i) => pav(x, z, 13, { wall: 'oAns', base: 'eCream', n: i ? 0 : 'L.I. Andoh Block', b: i < 2 ? 0 : 1 }));
     { const g = site(1068.6, 255.5, .1); for (const s of [-1, 1]) g.box('oAns', .5, 3.4, 5, s * 2, 0, 0, 0, true); g.box('oAns', 5.2, .9, 5.4, 0, 3.1, 0); g.sign('L.I. ANDOH BLOCK', '#14613a', '#ffffff', 3.4, 1, 0, 3.5, 2.78); g.ground('paver', 5, 9, 0, 3, .1); g.ground('slab', 3.4, 26, 0, -14, .1); } // name board over the way in
-    { const b = site(1066, 283, PI / 2 - .1); b.box('white', .5, 1.1, .5, 0, 0, 0, 0, true); b.put('red', new THREE.BoxGeometry(5, .1, .08), 2.6, 1, 0, 0, 0, .9); } // raised car barrier on the college road
+    { const b = site(1066, 290.4, PI / 2 - .1); b.box('white', .5, 1.1, .5, 0, 0, 0, 0, true); b.put('red', new THREE.BoxGeometry(5, .1, .08), 2.6, 1, 0, 0, 0, .9); } // raised car barrier on the college road
   /* Obesse-Jecty Block (GRASAG): four one-storey pavilions with lantern roofs; the entrance with its name board stands between the front pair */
     [[693, 315], [669, 313], [688, 334], [668, 334]].forEach(([x, z], i) => pav(x, z, 14, { wall: 'eCream', base: 'eOch', n: i ? 0 : 'Obesse-Jecty Block (GRASAG)', gen: i ? 0 : obesseInside, b: i < 2 ? 1 : 1 }));
     const g = site(681, 306, .1 + PI); for (const s of [-1, 1]) { g.box('eCream', 1.5, 4, 7, s * 2.6, .3, 0, 0, true); g.box('dark', .06, 2.7, 1.1, s * 1.8, .4, 3.2); } g.box('eCream', 6.9, 1.2, 7.2, 0, 3.3, 0); g.box('eOch', 7.1, .3, 7.4, 0, 4.4, 0); g.sign('OBESSE-JECTY BLOCK', '#1b6a5a', '#ffffff', 3.2, 1, 0, 3.85, 3.72); g.box('slab', 6.7, .3, 7, 0, 0, 0); for (let k = 0; k < 2; k++) g.box('slab', 4, .15 * (2 - k), .5, 0, 0, 3.75 + k * .5); g.ground('slab', 4, 30, 0, -17, .1); g.box('red', 2, 1, .1, 6.6, 1.2, .2); g.sign('GRASAG NOTICES', '#7d1f22', '#ffffff', 1.8, .8, 6.6, 1.7, .3); }
@@ -1154,7 +1179,7 @@ M.kerbC = { mat: new THREE.MeshStandardMaterial({ color: 0xb9b2a4, roughness: .9
 function campusSigns(S, x, z, f = 0, y = .07) { if (!M.kFrame) return (campusSigns.later ||= []).push([S, x, z, f, y]); signsStand(S, (m, x0, x1, y0, y1, z0, z1, hard) => S.box(m, x1 - x0, y1 - y0, z1 - z0, (x0 + x1) / 2, y0, (z0 + z1) / 2, 0, hard), y, x, z, f, true); }
 function shelter([X, Z], rot, text, kind, bare) {
   const S = siteG(X, Z, rot), src = kind === 'src', p = .3, ccb = kind === 'ccb', wall = src || ccb ? 'white' : 'hCream';
-  S.box('kerbC', 9.4, .15, 5, 0, 0, .55); S.box('kerbC', 9, .15, 4.3, 0, .15, .2); if (!src && !bare) S.ground('dirtR', 11, 3.4, 0, 4.2, .07);
+  S.box('concrete', 9.4, .15, 5, 0, 0, .55); S.box('concrete', 9, .15, 4.3, 0, .15, .2); if (!src && !bare) S.ground('dirtR', 11, 3.4, 0, 4.2, .07);
   S.box(wall, 6.8, 1.95, .14, 0, p, -1.6, 0, true);
   const panel = paintSign('panel' + (src ? 1 : 0), 768, 256, (g, w, h) => { g.fillStyle = src ? '#eceae4' : '#ddd6c0'; g.fillRect(0, 0, w, h); for (let i = 0; i < 170; i++) { const a = hS(i, 3), b = hS(i, 7), c = hS(i, 11); g.fillStyle = ['#b3a784', '#fbf8ee', '#8f8464', '#f3e9cf', '#7d7257', '#6f86a0', '#b8574b'][i % 13 > 6 ? i % 5 : i % 7]; g.globalAlpha = .7; g.fillRect((Math.floor(a * 5) + .15 + b * .5) * w / 5, h * (.15 + c * .55), 12 + b * 40, 14 + a * 44); } g.globalAlpha = 1; g.fillStyle = '#8d8b84'; for (let i = 1; i < 5; i++) g.fillRect(w * i / 5 - 3, 0, 6, h); });
   S.put(panel, new THREE.PlaneGeometry(6.7, 1.45), 0, p + 1.2, -1.52); S.put(wall, new THREE.BoxGeometry(6.8, 1.15, .08), 0, p + 2.28, -1.22, 0, .72);
@@ -1184,7 +1209,7 @@ function buildStops() { // names and positions from Google Maps
   { const b = by('obeng', 810, 906), A = siteG(...b.at(b.w / 2 + 6), b.rot), [f, g] = [-5.6, 5.6].map(x => shelter(A.w(x, 0), b.rot, 'TRINITY BUS STOP', 'cbg', 1)); add('Trinity Bus Stop', b.at(b.w / 4), g); for (const x of [798, 786.8]) shelter([x - OX, 897], Math.PI, 'TRINITY BUS STOP', 'cbg', 1); } // as the owner described: two face the road, two further back along the paving face the Graduate School. Their look is the usual campus shelter, not from a photo
   { const S = shelter([38 - OX, 781], Math.atan2(-6, -9), 'BRUNEI BUS STOP', 'cbg'); add('Brunei Bus Stop', S.w(0, 7), S); }
   { const at = i => [728 + i * 10.6 - OX, 253.6 + i * 1.6], r = -.15; site(738.6, 260, r).ground('paver', 32, 6.4, 0, 0, .065); for (let i = 0; i < 3; i++) { const S = shelter(at(i), r, 'SRC BUS STOP', 'src'); if (i === 2) campusSigns(S, 5.9, 1); if (i === 1) add('SRC Bus Stop', by('duncanson', 738, 258).at(2.2), S); } }
-  for (const [r, x, z, name] of [['obeng', 767, 328, 'Church of Pentecost'], ['brulink', 139, 730, 'Otumfuo Opoku Ware II Hall'], ['ayeduase', 1012, 124, 'KNUST Stairs'], ['ayed2', 1327, 190, 'Atta Mills Junction'], ['ayed2', 1454, 175, 'Barima Nkwan Junction'], ['bomso', -367, -1064, 'Top High'], ['n6na', 265, -1036, 'KNUST Junction']]) { const b = by(r, x, z), S = poleStop(b.at(b.w / 2 + (roads[r].town || roads[r].hw ? 2.6 : 4.3)), b.rot, name); add(name + ' Bus Stop', b.at(b.w / 4), S); }
+  for (const [r, x, z, name] of [['obeng', 767, 328, 'Church of Pentecost'], ['brulink', 139, 730, 'Otumfuo Opoku Ware II Hall'], ['ayeduase', 1012, 124, 'KNUST Stairs'], ['ayed2', 1327, 190, 'Atta Mills Junction'], ['ayed2', 1454, 175, 'Barima Nkwan Junction'], ['bomso', -367, -1064, 'Top High'], ['n6na', 265, -1036, 'KNUST Junction']]) { const b = by(r, x, z), S = poleStop(b.at(b.w / 2 + (roads[r].town || roads[r].hw ? 2.6 : /Pente/.test(name) ? 9.6 : 4.3)), b.rot, name); add(name + ' Bus Stop', b.at(b.w / 4), S); }
 }
 
 // The staff bungalows, the smaller blocks and the town round the campus, on their real outlines
@@ -1198,7 +1223,8 @@ function paintMap(g, pal, k) {
   g.save(); g.scale(k, k); g.translate(HALF, HALF); g.lineCap = g.lineJoin = 'round';
   const roadsS = shapes.filter(s => s.road);
   const line = (r, w) => { g.lineWidth = w; g.beginPath(); r.pts.forEach((p, i) => i ? g.lineTo(p.x, p.z) : g.moveTo(p.x, p.z)); g.stroke(); };
-  g.strokeStyle = pal[2]; for (const s of roadsS) line(s.road, s.road.w + (s.road.foot ? 0 : s.road.lane || s.road.hw || s.road.one ? .7 : 5.6));
+  g.strokeStyle = pal[2]; for (const s of roadsS) line(s.road, s.road.w + (s.road.foot ? 0 : s.road.lane || s.road.hw || s.road.one || s.road.walk ? .7 : 5.6));
+  for (const { road: r } of roadsS) if (r.walk) for (const e of [-1, 1]) { let on = false, o = e * (r.w / 2 + 1.5); g.lineWidth = 3; g.lineCap = 'butt'; g.beginPath(); for (const p of r.pts) { const w = walkAt(r, e, p) && !onOtherRoad(p.x - p.tz * o, p.z + p.tx * o, r, .1); if (w) g[on ? 'lineTo' : 'moveTo'](p.x - p.tz * o, p.z + p.tx * o); on = w; } g.stroke(); g.lineCap = 'round'; }
   const rest = shapes.filter(s => !s.road), dr = s => { g.fillStyle = pal[s.cls]; if (s.poly) { g.beginPath(); s.poly.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.fill(); } else if (s.r !== undefined && s.cx !== undefined) { g.beginPath(); g.arc(s.cx, s.cz, s.r, 0, 7); g.fill(); } else { g.save(); g.translate(s.x, s.z); g.rotate(-s.r); g.fillRect(-s.w / 2, -s.d / 2, s.w, s.d); g.restore(); } };
   rest.filter(s => s.cls === 5 && s.cx !== undefined).forEach(dr); rest.filter(s => s.cls !== 3 && s.cx === undefined).sort((a, b) => b.w * b.d - a.w * a.d).forEach(dr);
   g.strokeStyle = pal[1]; for (const s of roadsS) if (!s.road.foot) line(s.road, s.road.w);
@@ -1331,7 +1357,12 @@ function buildPlants(scene, ph = {}) {
 
 /* ---------- street lamps, bins, benches ---------- */
 const lampPos = [];
+function offRoad(x, z) { // the straightened roads may reach a mapped lamp or bin: it then stands just outside the kerb
+  for (const r of Object.values(roads)) if (r.walk) for (const p of r.pts) { const e = (x - p.x) * -p.tz + (z - p.z) * p.tx; if (Math.hypot(x - p.x, z - p.z) < r.w / 2 + 1.6 && Math.abs(e) < r.w / 2 + .55) { const s = Math.sign(e) || 1, o = s * (r.w / 2 + .55); return [p.x - p.tz * o, p.z + p.tx * o]; } }
+  return [x, z];
+}
 function buildFurniture() {
+  for (let i = parkSpots.length; i--;) { const q = parkSpots[i]; if (Object.values(roads).some(r => r.walk && r.pts.some(p => Math.hypot(p.x - q.x, p.z - q.z) < r.w / 2 + 1))) parkSpots.splice(i, 1); } // no parked car on the avenue
   const near = new Set(); if (typeof LAMPS === 'object') for (let i = 0; i < LAMPS.length; i += 3) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) near.add(Math.floor((LAMPS[i] - OX) / 45 + a) * 1000 + Math.floor(LAMPS[i + 1] / 45 + b));
   for (const r of Object.values(roads)) r.pts.forEach((p, i) => { if (i % 14 !== 7 || r.hw || r.one || r.dirt || r.town && r.lane || r.osm) return; const s = i % 28 === 7 ? 1 : -1, o = s * (r.w / 2 + .9), x = p.x - p.tz * o, z = p.z + p.tx * o; if (onOtherRoad(x, z, null, .5) || near.has(Math.floor(x / 45) * 1000 + Math.floor(z / 45))) return; const S = siteG(x, z, Math.atan2(p.tz * s, -p.tx * s)); S.cyl('steel', .06, .1, 7, 0, 0, 0, 6); S.box('steel', .1, .1, 2, 0, 6.9, .9); S.box('lampOn', .3, .1, .8, 0, 6.8, 1.7); S.box('dark', 1.2, .06, .8, 0, 7.2, 0); circles.push({ x, z, r: .15 }); lampPos.push(S.w(0, 1.7)); });
   for (const [S, l] of [[G.africa, [[40, 40, -1.57], [46, 34, 2.6]]], [G.park, [[-34, -30, 1.57], [-34, 10, 1.57]]], [G.garden, [[-18, 12, 0], [18, -14, 2]]], [G.market, [[-15.6, 2, 1.57], [4.2, 2, -1.57]]]]) for (const [a, b, r] of l) { S.box('bench', 2.6, .1, .55, a, .45, b, r); S.box('bench', 2.6, .5, .08, a - Math.sin(r) * .3, .6, b - Math.cos(r) * .3, r); S.box('dark', 2.2, .45, .08, a, 0, b, r); S.hard(2.6, .7, a, b, r, 1); S.cyl('bin', .32, .26, .9, a + Math.cos(r) * 2.2, 0, b - Math.sin(r) * 2.2, 10); }
