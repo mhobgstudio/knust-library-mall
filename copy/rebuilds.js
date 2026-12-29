@@ -1226,31 +1226,6 @@ function bioGarden() { // teaching garden between the blocks: lawns, terrazzo pa
   for (let i = 0; i < 3; i++) S.cyl(['green', 'red', 'green'][i], .3, .26, .95, 11, 0, -11 + i * .8, 10);
 }
 
-/* School of Medicine and Dentistry, from about 110 visitor photos: low cream blocks with tapering fins, every third one ochre, tall white grilles, air conditioners
-   at the foot, corrugated ochre fascia; pierced white walls and double gates between the gable ends. Which end of each yard has the gate is an estimate. */
-function medicine() {
-  solid('medSg', 0x0a5c2e);
-  const P = Math.PI, fin = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(.22, 0); s.lineTo(.72, 2.7); s.lineTo(.72, 2.95); s.lineTo(0, 2.95); return s; })(), D = 11.5;
-  const finGeo = w => new THREE.ExtrudeGeometry(fin, { depth: w, bevelEnabled: false }).translate(0, 0, -w / 2).rotateY(-P / 2); // profile stands out along +z
-  painted('medPierce', [1.6, 1.2], 256, 192, (g, w, h) => { g.fillStyle = '#f4f2ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#6f7a62'; for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2) g.fillRect(c * 32 + 4, r * 32 + 4, 24, 24); });
-  const rows = [[661, 533, 56, 1], [668, 556, 86], [679, 577, 92], [697, 607, 72], [650, 622, 66], [718, 632, 50], [662, 652, 60], [712, 668, 36]].map(([x, z, l, n], i) => {
-    const S = bld(x, z, l, D, .2, 1, 'medW', 'rRust', { sg: 'E', kind: 'lab', gw: 'medB', hood: 'medG', post: 'steel', mix: n ? ['office', 'class', 'lab'] : ['lab', 'class', 'office'], name: ['School of Medicine and Dentistry', 'School of Public Health', 'College of Health Sciences'][i] || 0 });
-    for (const e of [-1, 1]) { S.box('medB', l + 1.4, .42, .12, 0, 2.95, e * (D / 2 + .85)); S.box('medC', l + 1.2, .06, .85, 0, 2.93, e * (D / 2 + .42)); const N = Math.round(l / 3.5);
-      for (let k = 0; k <= N; k++) { const u = -l / 2 + k * l / N, o = k % 3 === 0; if (Math.abs(u) < 2.9) continue; S.put(o ? 'medO' : 'medC', finGeo(o ? .42 : .2), Math.max(-l / 2 + .2, Math.min(l / 2 - .2, u)), 0, e * D / 2, e > 0 ? 0 : P); if (k < N && k % 2 && Math.abs(u + 1.7) > 3.4) { const x0 = u + 1; S.box('white', .85, .62, .34, x0, .14, e * (D / 2 + .24)); S.put('dark', new THREE.CircleGeometry(.22, 16), x0 - .12, .45, e * (D / 2 + .42), e > 0 ? 0 : P); } } }
-    for (const e of [-1, 1]) for (const f of [-1, 1]) S.box('medO', .5, 2.95, .5, e * (l / 2 - .1), 0, f * (D / 2 - .1));
-    return S;
-  });
-  // the road front: green board over a dark porch, clipped cones, hedges, flagpoles
-  { const S = rows[0], z = -D / 2; S.box('medSg', 10, 1.5, .1, 0, 2.85, z - 3.3); S.sign('KNUST SCHOOL OF MEDICINE AND DENTISTRY', '#0a5c2e', '#ffffff', 8.4, 1.3, -.7, 3.6, z - 3.42, P); S.put('white', new THREE.CircleGeometry(.52, 24), 4.1, 3.62, z - 3.38, P); S.put('red', new THREE.CircleGeometry(.4, 24), 4.1, 3.62, z - 3.4, P); S.box('white', .1, .5, .02, 4.1, 3.37, z - 3.41); S.box('white', .5, .1, .02, 4.1, 3.57, z - 3.41);
-    for (const s of [-1, 1]) { S.box('medO', .4, 3, .4, s * 4.4, 0, z - 3, 0, true); S.box('hedge', 9, .8, 1.2, s * 11, 0, z - 2.4, 0, true); S.put('r4Leaf', new THREE.LatheGeometry([[.3, 0], [1.7, .25], [2.3, .9], [2.25, 1.7], [1.6, 2.9], [.8, 4], [.25, 4.7], [0, 4.9]].map(q => new THREE.Vector2(...q)), 18), s * 8.4, .1, z - 2.5); S.hard(2.6, 2.6, s * 8.4, z - 2.5, 0, 3); S.box('hedge', 12, .7, .6, s * 11, 0, z - 3.7); } S.box('medB', 10, .3, 3, 0, 2.9, z - 1.65);
-    for (const k of [0, 1, 2]) S.cyl('steel', .04, .06, 6.5 + k * .4, -13.5 - k * .9, 0, z - 4.6, 6); S.box('red', 1.1, .24, .02, -12.9, 6.2, z - 4.6); S.box('yellow', 1.1, .24, .02, -12.9, 5.96, z - 4.6); S.box('green', 1.1, .24, .02, -12.9, 5.72, z - 4.6); }
-  // gravel yards between the first three blocks, closed at both ends by a pierced wall with a double gate standing open
-  for (const [S, gap, us, len, cx] of [[rows[1], 12.4, [23.5, -28], 52, -2], [rows[2], 11.3, [34, -43], 78, -4.5]]) {
-    const z0 = -D / 2, zm = z0 - gap / 2, c = S.w(cx, zm); S.ground('concrete', len, gap - 2.2, cx, zm, .06); FLATS.push({ x: c[0], z: c[1], w: len, d: gap, r: S.rot });
-    for (const u of us) { const L = (gap - 4.6) / 2, inn = u > 0 ? -1 : 1; for (const s of [-1, 1]) { const z = zm + s * (2.3 + L / 2); S.box('medO', .28, .45, L, u, 0, z, 0, true); S.hard(.28, L, u, z, 0, 1.9); S.put('medPierce', boxGeo('medPierce', L, 1.2, .14).rotateY(P / 2), u, 1.05, z); S.box('medO', .34, .22, L, u, 1.65, z); S.box('medO', .42, 1.95, .42, u, 0, zm + s * 2.45, 0, true);
-        const G0 = zm + s * 2.2; for (const q of [.12, 1.55]) S.box('white', 2.1, .06, .05, u + inn * 1.1, q, G0); for (let i = 0; i <= 10; i++) S.box('white', .03, 1.45, .03, u + inn * (.1 + i * .2), .14, G0); S.put('white', new THREE.BoxGeometry(2.45, .05, .04).rotateZ(.6), u + inn * 1.1, .85, G0); S.hard(2.1, .1, u + inn * 1.1, G0, 0, 1.6); } } }
-}
-
 /* Trade and transport at KNUST Junction, from the footbridge photos: a rank of coloured minibuses nose to tail, umbrella stalls packed behind it on bare earth,
    notices tied along the fenced middle of the N6, red and white kerbs, a big billboard. How many of each, and their exact places, are estimates. */
 function groundText(S, key, text, w, d, x, z, ry = 0) { // white road lettering on paving
@@ -1807,7 +1782,7 @@ function yardsNine() {
     C.box('y9Gen', 1.6, 2.1, 5, -10.6, .15, -16.5, 0, true); C.box('steelD', 1.4, .9, 1.2, -10.6, 2.2, -14.8); C.box('r6Black', .03, .5, .7, -9.78, 1.2, -17.4); }
   { const B = site(757, 941); B.box('concrete', 30, .3, .3, 0, 0, -4.4); B.box('concrete', .3, .3, 9, -15, 0, 0); B.ground('lawn', 30, 9, 0, 0, .12, 0, 4); for (const [x, z, k] of [[-12, 0, 1.3], [-7.5, 1.5, 1.5], [-1.5, .5, 1.6], [5, 1, 1.4], [11, .6, 1.6]]) { B.put('r4Leaf', new THREE.IcosahedronGeometry(k, 2).scale(1, 1.05, 1), x, k * .95, z); B.hard(k * 1.4, k * 1.4, x, z, 0, 2); } for (const x of [-10, -3, 4, 11]) B.box('hedge', 5, .7, .9, x, .1, -3); for (let i = 0; i < 12; i++) B.put('red', new THREE.IcosahedronGeometry(.16, 0), -14.5 + i * .5, .5, -3.9); }
   { const A = site(684.5, 939.5); A.ground('paver', 77, 14, 0, 0, .065); for (const x of [-34, -25, -17.5, 14.5, 23, 32]) shadeTree(A, x, 4.6, .62); [-35, -32.2, -26.6, -23.8, -18.2, 13.6, 16.4, 22, 24.8, 33.2].forEach((x, i) => parkSpots.push({ x: A.x + x, z: A.z - .4, r: 0, c: [0x7a1f24, 0x23262a, 0xb9bcc0, 0x3a3f45, 0x8d9296][i % 5] })); }
-  { const S = site(661, 533, .2), z = -5.75; S.ground('asphalt', 58, 9, 3, z - 24.6, .075, 0, 1); S.ground('asphalt', 58, 5.4, 3, z - 6.9, .074, 0, 1); S.box('white', 50, .16, .25, 0, 0, z - 4.1); for (const [x, t, c] of [[-20, -11, 0xb9bcc0], [-6, -11, 0x1c1e21], [-14, -26.4, 0x1c1e21], [-2, -26.4, 0xe9e9e6], [4.4, -26.4, 0x55504a], [10.8, -26.4, 0xa58f73], [18, -26.4, 0x1f52b0]]) { const [X, Z] = S.w(x, z + t); parkSpots.push({ x: X, z: Z, r: .2, c }); } for (let i = 0; i < 17; i++) S.ground('line', .12, 4.8, -19 + i * 2.8, z - 26.4, .112);
+  { const S = site(658, 529.5, .235), z = -7.6; S.ground('asphalt', 58, 9, 3, z - 24.6, .075, 0, 1); S.ground('asphalt', 58, 5.4, 3, z - 6.9, .074, 0, 1); S.box('white', 50, .16, .25, 0, 0, z - 4.1); for (const [x, t, c] of [[-20, -11, 0xb9bcc0], [-6, -11, 0x1c1e21], [-14, -26.4, 0x1c1e21], [-2, -26.4, 0xe9e9e6], [4.4, -26.4, 0x55504a], [10.8, -26.4, 0xa58f73], [18, -26.4, 0x1f52b0]]) { const [X, Z] = S.w(x, z + t); parkSpots.push({ x: X, z: Z, r: .2, c }); } for (let i = 0; i < 17; i++) S.ground('line', .12, 4.8, -19 + i * 2.8, z - 26.4, .112);
     S.box('white', 54, .18, .3, 3, 0, z - 29.2); for (let i = 0; i < 9; i++) yellowBush(S, -20 + i * 5.6, z - 30.6, .9, i % 3 ? 'r4Leaf' : 'hedge'); }
 }
 

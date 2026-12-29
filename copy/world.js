@@ -314,7 +314,7 @@ const roads = { // centre lines traced from the Google road map of campus, in ma
   l158: { w: 5, lane: 1, p: [[762, 463], [757, 468], [705, 474]] },
   l159: { w: 5, lane: 1, p: [[631, 510], [644, 494], [668, 484]] },
   l160: { w: 5, lane: 1, p: [[1026, 503], [987, 507], [982, 510], [957, 512], [936, 517]] },
-  l161: { w: 5, lane: 1, p: [[620, 536], [616, 541], [611, 588], [617, 605], [617, 611]] },
+  l161: { w: 5, lane: 1, p: [[620, 536], [615, 542], [611, 551], [608, 568], [611, 597], [615, 616], [615.5, 631]] },
   l162: { w: 5, lane: 1, p: [[936, 517], [913, 519], [902, 523], [889, 523], [884, 526]] },
   l163: { w: 5, lane: 1, p: [[1198, 551], [1203, 554], [1244, 552], [1249, 555], [1257, 555], [1263, 546], [1262, 524], [1260, 521], [1261, 512]] },
   l164: { w: 5, lane: 1, p: [[769.4, 547.7], [815.5, 539], [845, 533.4], [884, 526]] },
@@ -407,7 +407,7 @@ function onOtherRoad(x, z, self, pad = 0) {
   for (const r of Object.values(roads)) { if (r === self || r.foot && self || x < r.bb[0] - pad - 4 || x > r.bb[1] + pad + 4 || z < r.bb[2] - pad - 4 || z > r.bb[3] + pad + 4) continue; for (let i = 0; i < r.pts.length; i++) { const p = r.pts[i]; if ((p.x - x) ** 2 + (p.z - z) ** 2 < (r.w / 2 + pad) ** 2) return true; } }
   return false;
 }
-const YARDS = [[849, 554.3, 152, 37, .187], [844.5, 432.1, 72, 13.5, .12], [887, 441, 20, 34, .12], [688, 440, 70, 110, .185]]; // open yards that lie over a mapped lane: no kerbs across them
+const YARDS = [[680, 594, 126, 176, .235], [849, 554.3, 152, 37, .187], [844.5, 432.1, 72, 13.5, .12], [887, 441, 20, 34, .12], [688, 440, 70, 110, .185]]; // open yards that lie over a mapped lane: no kerbs across them
 function* buildRoads() {
   sampleRoads(); roadLevels();
   for (const r of Object.values(roads)) { yield;
@@ -724,7 +724,7 @@ function* faculty() {
   biological(E, V);
 
   /* School of Medicine and Dentistry, and the health-science rows behind it */
-  medicine();
+  sameLuck(healthBuild); // five rows, AFREhealth and the yards: health.js
 
   /* Pharmacy */
   pharmacyRanges(bld(862, 364, 84, 14, .1, 4, 'phW', 'rRust', { ...E, rh: 1.4, mix: ['lab', 'class', 'office'], name: 'Faculty of Pharmacy', doorX: 22, doorW: 5, bareF: 1 }), bld(836.5, 410.7, 54, 14, .19, 3, 'phW', 'rRust', { ...E, rh: 1.4, reception: 9, recGen: pharmLibrary, name: 'Tackie Building (Pharmacy library)' })); pharmacyHall(E); 
