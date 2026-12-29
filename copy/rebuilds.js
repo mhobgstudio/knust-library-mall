@@ -267,8 +267,6 @@ function rebuildMats3() {
   painted('r3Vent', [2.6, 1], 256, 96, (g, w, h) => { g.fillStyle = '#e4d8b6'; g.fillRect(0, 0, w, h); g.fillStyle = '#9d937c'; for (let i = 0; i < 6; i++) g.fillRect(40, 16 + i * 11, 176, 5); });
 }
 
-/* 20 Faculty of Art (K.K. Adarkwa Building): gabled centre carried over the porch on paired ochre columns, arched window slot,
-   low links and four-storey end pavilions with unbroken cream bands. Front to the north. */
 // young coconut palm: short trunk, long arching fronds with hanging leaflets
 function coconut(S, x, z, turn = 0, k = 1) {
   if (!M.cocoT) { flat3('cocoT', 0x7d6a50); flat3('cocoR', 0x9aa04a); flat3('cocoL', 0x5f8a34, { side: THREE.DoubleSide, roughness: .8 }); }
@@ -280,39 +278,6 @@ function coconut(S, x, z, turn = 0, k = 1) {
       for (const e of [-1, 1]) for (let q = 0; q < 3; q++) { const f = (q + .1) / 3, g = (q + .78) / 3, X = u => r0 + (r1 - r0) * u, Y = u => y0 + (y1 - y0) * u; leaf.push(X(f), Y(f), 0, X(g), Y(g), 0, X(g) + .22 * k, Y(g) - w * .45, e * w * .85, X(f), Y(f), 0, X(g) + .22 * k, Y(g) - w * .45, e * w * .85, X(f) + .22 * k, Y(f) - w * .45, e * w * .85); } }
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(leaf, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(new Array(leaf.length / 3 * 2).fill(0), 2)); G.computeVertexNormals(); S.put('cocoL', G.rotateY(a), x, 0, z);
   }
-}
-function facultyOfArt() {
-  rebuildMats3(); const PI = Math.PI, r = .17, R = r + PI, o = { kind: 'class', mix: ['class', 'office', 'lab'], sg: 'E', rh: 2.6 };
-  FLATS.push({ x: 1008 - OX, z: 1008, w: 100, d: 52, r });
-  const S = bld(1008, 1012, 13, 40, R, 4, 'r2W', 'rPale', { ...o, turn: 1, enter: 1, bareF: 1, doorX: 0, doorW: 2.6, name: 'Faculty of Art' }), z = 20, F = faceOf(S, 13, 40, 'f');
-  S.box('r2W', 13.4, 7, 5, 0, 6.5, z + 2.5); S.box('r2Och', 13.5, .35, 5.1, 0, 6.35, z + 2.5); rbGableWall(S, 'r2W', 13.4, 2.75, 13.5, z + 4.7, .3); S.put('rPale', gable(5.2, 13.4, 2.9, 0, .6).rotateY(PI / 2), 0, 13.5, z + 1.45); rbRake(S, 'white', 14.8, 3, 13.4, z + 5.4, .3, 1.6);
-  const q = z + 5; S.box('r2Och', 3.4, 5.9, .06, 0, 7.4, q + .01); { const s = new THREE.Shape(); s.absarc(0, 0, 1.7, 0, PI, false); S.put('r2Och', new THREE.ExtrudeGeometry(s, { depth: .06, bevelEnabled: false, curveSegments: 24 }), 0, 13.3, q + .01); const t = new THREE.Shape(); t.absarc(0, 0, 1.45, 0, PI, false); S.put('rbGlass', new THREE.ExtrudeGeometry(t, { depth: .03, bevelEnabled: false, curveSegments: 24 }), 0, 13.3, q + .06); }
-  for (const a of [PI / 4, PI / 2, PI * 3 / 4]) { const g = new THREE.BoxGeometry(1.45, .06, .05); g.rotateZ(a); S.put('white', g, Math.cos(a) * .72, 13.3 + Math.sin(a) * .72, q + .11); }
-  const C = faceOf(S, 13, 50.16, 'f'); for (const v of [8.1, 11.6]) C.window({ u: 0, v, w: 3, h: 1.7, cols: 4, louvre: 9, frame: 'white', glass: 'rbGlass' }); for (const s of [-1, 1]) S.box('r2W', .25, 5.9, .45, s * 1.82, 7.4, q + .2);
-  S.sign('K.K. ADARKWA', '#1f8a62', '#ffffff', 2.6, .75, 0, 7, q + .12, 0, 'BUILDING');
-  for (const s of [-1, 1]) for (const [x, k] of [[5.9, .6], [5, .6], [5.9, 2.6]]) { S.cyl('r2Och', .28, .28, 6.4, s * x, 0, z + 5 - k, 16); S.hard(.55, .55, s * x, z + 5 - k, 0, 6.4); }
-  for (const s of [-1, 1]) { for (const v of [.9, 4]) F.window({ u: s * 4.6, v, w: 1.6, h: 1.7, cols: 2, louvre: 9, frame: 'white', glass: 'rbGlass' }); F.window({ u: s * 1.15, v: 4, w: 1.9, h: 1.7, cols: 2, louvre: 9, frame: 'white', glass: 'rbGlass' }); }
-  F.box('r2Och', 0, 3.1, .35, 3.3, .3); for (const s of [-1, 1]) { const G2 = faceOf(S, 13.4, 50, s > 0 ? 'r' : 'l'); for (const v of [7.6, 10.9]) G2.window({ u: s * -22.6 , v, w: 3.6, h: 1.6, cols: 5, louvre: 8, frame: 'white', glass: 'rbGlass' }); G2.box('r2Och', s * -22.6, 10.1, 5, .35, .12); }
-  // wings. `e` is the outer end as seen from the front (+1 is the viewer's right, west)
-  for (const [x, zz, w, d, e] of [[982, 1008, 39, 17, 1], [1032, 997, 38, 15, -1]]) {
-    const B = bld(x, zz, w, d, R, 4, 'fartW', 'rPale', { ...o, sides: 'f' }), G2 = faceOf(B, w, d, 'f'), G3 = faceOf(B, w, d + .32, 'f'), out = 4, pw = 14.5, pu = e * (w / 2 - pw / 2);
-    G2.box('r2W', -e * pw / 2, 0, w - pw, 12.8, .14); const l0 = -e * pw / 2, lw = w - pw, n = 5; // link: a wide window, then small high ones, in an ochre frame
-    for (let f = 0; f < 4; f++) { G2.box('r2Och', l0, f * 3.2 - (f ? .2 : 0), lw, .4, .3); for (let i = 0; i < n; i++) { const u = l0 + (i + .5 - n / 2) * lw / n; i % 5 === 2 ? G3.window({ u, v: f * 3.2 + 1.1, w: lw / n - .7, h: 1.7, cols: 4, louvre: 8, frame: 'white', glass: 'rbGlass' }) : G3.window({ u, v: f * 3.2 + 2, w: lw / n - 1.1, h: .75, cols: 3, frame: 'white', glass: 'rbGlass' }); } }
-    for (let i = 0; i <= n; i++) { const u = l0 + (i - n / 2) * lw / n; G2.box('r2Och', u, 0, .32, 12.8, .32); }
-    // end pavilion with its outer corner cut off
-    const X = pu, W2 = pw / 2, dz = d / 2, P = [[X - e * W2, dz], [X - e * W2, dz + out], [X + e * (W2 - 1.8), dz + out], [X + e * W2, dz + out - 1.8], [X + e * W2, dz]]; if (e < 0) P.reverse(); const ord = P.slice().reverse();
-    const grow = k => ord.map(([a, b]) => [X + (a - X) * (1 + k / W2), b > dz ? b + k : b]);
-    rbPrism(B, 'r2Och', grow(.12), 0, .55); rbPrism(B, 'rbGlass', grow(-.12), 0, 12.8); for (const [y, h] of [[.55, .8], [3.05, 1.65], [6.25, 1.65], [9.45, 1.65], [12.45, .4]]) { rbPrism(B, 'r2W', ord, y, h); if (y > 1 && y < 12) for (const yy of [y - .02, y + h - .14]) rbPrism(B, 'r2Och', grow(.05), yy, .16); }
-    for (const t of [-1, -.34, .3, .72]) B.box('r2Och', .36, 12.4, .3, X + e * t * (W2 - .2), .3, dz + out - .12); for (let y of [1.35, 4.7, 7.9, 11.1]) for (let i = 0; i <= 12; i++) { const u = X - e * W2 + e * i * (pw - 1.8) / 12; B.box('white', .05, 1.75, .06, u, y, dz + out - .1); }
-    hardY(B, pw, out, X, dz + out / 2, 0, 0, 12.8); B.put('rPale', gable(pw, out * 2 + 1, 1.7, 5, .9), X, 12.85, dz + .2); B.box('wsSoffit', pw + 1.7, .12, out + 1.4, X, 12.78, dz + out / 2 + .7); B.box('white', pw + 1.8, .22, .12, X, 12.75, dz + out + 1.4);
-    // outer end: tall cream panel between ochre strips with the relief, windows either side
-    const E1 = faceOf(B, w, d, e > 0 ? 'r' : 'l'); E1.box('r2W', 0, 0, 4.6, 13.8, .5); for (const u of [-2.4, 2.4]) E1.box('r2Och', u, 0, .3, 13.8, .6); for (const y of [2.9, 6.3]) E1.box('r2Och', 0, y, 4.6, .2, .6); E1.box('r2Edge', 0, 3.3, 4, 2.7, .56); for (const [a, b, c, h] of [[-1, 3.7, .5, 1.8], [.3, 4.4, 1.3, .3], [1, 3.6, .3, 1.5], [-.2, 5, .8, .6]]) E1.box('r2W', a, b, c, h, .66);
-    for (let f = 0; f < 4; f++) for (const u of [-5.4, 5.4]) { if (Math.abs(u) > d / 2 - 1) continue; E1.window({ u, v: f * 3.2 + 1.2, w: 3.6, h: 1.5, cols: 4, louvre: 8, frame: 'white', glass: 'rbGlass' }); }
-  }
-  bld(1025.3, 1021.4, 18.4, 18, r, 4, 'fartW', 'rPale', { ...o, hip: 6 });
-  S.sign('FACULTY OF ART', '#2f6fb0', '#e8b23a', 1.7, 1, 9, 1.9, z - .9); S.box('rbDark', .08, 1.9, .08, 9, 0, z - 1); S.ground('paver', 15, 9, 0, z + 4, .08); S.ground('paver', 84, 3.4, 0, z + 7, .07); for (const s of [-1, 1]) S.ground('lawn', 24, 4, s * 21, z + 2.6, .06, 0, 4);
-  for (const e of [-1, 1]) coconut(S, e * 11.6, z + 3.4, e); if (!M.r3Lat) painted('r3Lat', [9, 9], 256, 256, (g, w, h) => { g.fillStyle = '#b57a52'; g.fillRect(0, 0, w, h); speckle(g, w, h, 1500, ['#8d5535', '#c99168', '#a5693f', '#d8ab84'], .35, 5); }); S.ground('r3Lat', 88, 20, 0, z + 25, .065); // two coconut palms beside the porch, red earth across the lane
-  site(951, 1008, r).ground('paver', 13, 40, 0, 0, .07); site(975, 1030, r).ground('court', 46, 9, 0, 0, .1);
 }
 
 /* 44 N Block: three single-storey ranges with raised vented roofs and tin lean-to verandahs round a paved yard, open to the east,
@@ -1526,7 +1491,7 @@ function yardsThree(NT) {
     g.box('blue', 3.6, 2.7, .3, -7.2, 0, 1.2); g.box('white', 1, 1.3, .1, -8, .8, 1.4); g.box('white', 1, 1.3, .1, -6.4, .8, 1.4); g.sign('uniBank', '#8ec5ea', '#1c3f7a', 3.2, .5, -7.2, 2.4, 1.42); for (let i = 0; i < 9; i++) g.box('white', .16, 2.6, .5, 4 + i * .42, .1, 1.1); }
   { const g = site(681, 306, .1 + P); // 84 Obesse-Jecty: secretariat board on the roof edge, worn concrete steps, white window grilles, yellow bushes
     g.sign('GRASAG SECRETARIAT', '#1b6a5a', '#ffffff', 4.4, 1, 0, 5.2, 3.6); for (const s of [-1.6, 1.6]) g.box('steelD', .08, 1, .08, s, 4.6, 3.5); for (let i = 0; i < 8; i++) if (i < 3 || i > 4) g.box('steelD', .04, 2.6, .04, -1.7 + i * .49, .32, 3.3); g.ground('slab', 22, 1.8, 0, 5.4, .1); for (let k = 0; k < 3; k++) g.ground('slab', 3.2, .7, 0, 7 + k * 1.1, .07); g.ground('rbEarth', 16, 5, 5, 9.4, .05); for (const [x, z] of [[-8.6, 6.6], [-10.6, 6.9], [8.8, 6.8], [11, 6.6]]) yellowBush(g, x, z, .85); }
-  { const S = site(1089, 355, .12 + P); // 85 Trevalion: white planter with a flagpole before the fins, potted plants, paved court
+  { const S = site(1084.5, 355.5, .19 + P); // 85 Trevalion: white planter with a flagpole before the fins, potted plants, paved court
     S.ground('paverGrey', 40, 9, 0, 11.6, .06); S.box('white', 13, .7, 2.6, 10.4, 0, 12.4, 0, true); S.box('hedge', 12.4, .5, 2, 10.4, .55, 12.4); S.cyl('white', .05, .08, 8.4, 5, .6, 12.4, 8); for (const x of [-3.4, -5.4, 3.6]) bowl(S, x, 9.2, .8); for (let i = 0; i < 10; i++) bowl(S, -18 + i * 1.3, 8.3, .45); }
   { const [x, z, w, d, r] = NT.econ, S = site(x, z, r), f = d / 2; // 25 Economics: lane in front without a kerb, green board on two white posts, yellow bushes, dark window frames
     S.ground('asphalt', w + 26, 6.4, 0, f + 11.4, .07, 0, 1); for (const s of [-1, 1]) S.box('concrete', w + 26, .1, .3, 0, 0, f + 11.4 + s * 3.35); postSign(S, 11.6, f + 5.6, 2.6, 1.7, 'DEPARTMENT OF', 'ECONOMICS', '#1b6a43', 1, .25); for (const [u, v, q] of [[-24, 4.6, 1], [-18, 5, 1.2], [-9.6, 4.8, .9], [-4, 5.4, 1.1], [6, 5, 1.1], [15.4, 4.8, 1.2], [21, 5.2, 1.1], [26, 4.8, .9]]) yellowBush(S, u, f + v, q, q > 1.1 ? 'r4Leaf' : 'gdYel'); S.ground('slab', 2.4, 7, 0, f + 4, .08); }
