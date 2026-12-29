@@ -81,6 +81,7 @@ function* buildTown() {
 }
 function buildDeck() { // drawn after the ground is known; heights are above the land beneath
   if (typeof chemGround === 'function') chemGround(); // the yards of the Chemistry block
+  if (typeof agGround === 'function') agGround(); // the lowered lawn of the Faculty of Agriculture
   const S = site(0, 0, 0), step = 4, zs = X => lerpPts(N6S, X) + 5.4, zn = X => lerpPts(N6N, X) - 5.4, quad = (key, a, b, c, d) => { const p = [a, b, c, a, c, d], A = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)).cross(new THREE.Vector3(...c).sub(new THREE.Vector3(...a))).normalize(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p.flatMap(q => [q[0] - OX, q[1], q[2]]), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.flatMap(() => [A.x, A.y, A.z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2)); push(key, g); };
   for (let X = 246; X < 526; X += step) { const Y = X + step, a = n6Up(X) + .09, b = n6Up(Y) + .09, gap = X >= 346 && X < 406; quad('conc2', [X, a, zs(X)], [Y, b, zs(Y)], [Y, b, zn(Y)], [X, a, zn(X)]);
     const u = gap ? a - 1.2 : -.3, v = gap ? b - 1.2 : -.3; quad('conc2', [X, u, zs(X)], [Y, v, zs(Y)], [Y, b, zs(Y)], [X, a, zs(X)]); quad('conc2', [Y, v, zn(Y)], [X, u, zn(X)], [X, a, zn(X)], [Y, b, zn(Y)]); if (gap) quad('conc2', [X, u, zn(X)], [Y, v, zn(Y)], [Y, v, zs(Y)], [X, u, zs(X)]);

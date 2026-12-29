@@ -1006,8 +1006,8 @@ function eastFronts() {
   // International Centre for Innovative Learning: two-storey cream L beneath mango trees
   icil(); for (const x of [1168, 1187]) bld(x, -254, 38, 9, PI / 2 - .25, 1, 'mntW', 'rPale', { open: 'work', rh: 1.6 });
 
-  // Faculty of Agriculture: ochre wings with projecting concrete frames, shade house beside them
-  agriculture();
+  // Faculty of Agriculture, the lecture theatre under its ribs, the AGRA Building and Workshop 2: agric.js
+  sameLuck(agricBuild);
   // Evans Amfom Complex: ochre bands wrap the auditorium; stair halls north and south
   { const o = { hip: 0, rh: 2 }; bld(999, 166.5, 19, 9, 0, 3, 'evaW', 'rTeal', { ...C, ...o, sides: 'f' }); bld(999, 203, 19, 11, 0, 3, 'evaW', 'rTeal', { ...C, ...o, sides: 'b' }); }
 
@@ -1121,8 +1121,7 @@ function* buildCampus() { // yields between the precincts, so the browser gets a
   /* Faculty area */
   eastMats(); caselyHayford(); lot(724, 245, 74, 12, 0, 9, 'paver');
   { const t = site(735, 122); for (let i = 0; i < 12; i++) for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) t.box(i % 2 ? 'white' : 'red', .22, 5, .22, a * (2.4 - i * .17), i * 5, b * (2.4 - i * .17)); }
-  bld(856, 208, 54, 20, 0, 3, 'tPharm', 'rRust'); machineMats(); machineYard(bld(884, 161, 30, 24, Math.PI, 1, 'agW', 'rTeal', { hip: 7, bareF: 1, doorW: 4, open: 'work', name: 'Agricultural Engineering Workshop' })); bld(842, 161, 24, 12, 0, 1, 'tPetro', 'rTeal'); bld(861, 91, 34, 28, -.25, 1, 'tArt', 'rPale'); bld(822, 79, 30, 11, PI / 2 - .2, 1, 'tScience', 'rRust'); bld(756, 118, 34, 20, PI / 2, 1, 'tPharm', 'rGreen', { hip: 8, rh: 4 }); bld(734, 147, 22, 15, PI / 2, 1, 'tPetro', 'rRust');
-  { const S = site(870, 252, 0); S.label('Agriculture shade house'); for (let i = 0; i <= 7; i++) { const z = -17 + i * 4.86; for (const x of [-7, -2.4, 2.4, 7]) S.box('steel', .16, 3.6 - Math.abs(x) * .12, .16, x, 0, z, 0, true); S.box('steel', 14.4, .14, .14, 0, 3.1, z); } for (const x of [-7, -2.4, 2.4, 7]) S.box('steel', .1, .1, 34, x, 3.3, 0); for (const x of [-4.7, 0, 4.7]) S.box('hedge', 2, .55, 30, x, 0, 0); S.ground('sandL', 15, 35, 0, 0, .05); } bld(898, 238, 24, 32, 0, 2, 'tArt', 'rPale');
+  bld(861, 91, 34, 28, -.25, 1, 'tArt', 'rPale'); bld(822, 79, 30, 11, PI / 2 - .2, 1, 'tScience', 'rRust'); bld(756, 118, 34, 20, PI / 2, 1, 'tPharm', 'rGreen', { hip: 8, rh: 4 }); bld(734, 147, 22, 15, PI / 2, 1, 'tPetro', 'rRust');
   centralBlock();
   evansAmfom(); dressings(); dressings5(NT); dressings6(NT); socialSciences();
   yield* faculty();
