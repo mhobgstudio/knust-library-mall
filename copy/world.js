@@ -317,7 +317,7 @@ const roads = { // centre lines traced from the Google road map of campus, in ma
   l161: { w: 5, lane: 1, p: [[620, 536], [616, 541], [611, 588], [617, 605], [617, 611]] },
   l162: { w: 5, lane: 1, p: [[936, 517], [913, 519], [902, 523], [889, 523], [884, 526]] },
   l163: { w: 5, lane: 1, p: [[1198, 551], [1203, 554], [1244, 552], [1249, 555], [1257, 555], [1263, 546], [1262, 524], [1260, 521], [1261, 512]] },
-  l164: { w: 5, lane: 1, p: [[773, 546], [809, 541.4], [826, 539], [845, 536], [854, 530], [884, 526]] },
+  l164: { w: 5, lane: 1, p: [[769.4, 547.7], [815.5, 539], [845, 533.4], [884, 526]] },
   l165: { w: 5, lane: 1, p: [[-152.5, 707], [-147, 691], [-147, 682], [-134, 634], [-133, 622], [-129, 615], [-126, 596], [-122, 591], [-104, 549], [-100, 535], [-96, 531]] },
   l166: { w: 5, lane: 1, p: [[119, 538], [71, 549]] },
   l167: { w: 5, lane: 1, p: [[-474, 586], [-463, 583], [-441, 546], [-436, 541], [-428, 539]] },
@@ -327,7 +327,7 @@ const roads = { // centre lines traced from the Google road map of campus, in ma
   l171: { w: 5, lane: 1, p: [[34, 644], [28, 640], [24, 627], [20, 551]] },
   l172: { w: 5, lane: 1, p: [[930, 557.5], [940, 555], [948, 559], [967, 557]] },
   l173: { w: 5, lane: 1, p: [[1197, 615], [1195, 594], [1198, 551]] },
-  l174: { w: 5, lane: 1, p: [[773, 585], [797, 584], [804.2, 580]] },
+  l174: { w: 5, lane: 1, p: [[772.4, 590.7], [790.1, 587.4]] },
   l175: { w: 5, lane: 1, p: [[1361, 612.5], [1328, 622]] },
   l176: { w: 5, lane: 1, p: [[166, 614], [161, 614], [151, 626], [132, 640]] },
   l177: { w: 5, lane: 1, p: [[1271, 617], [1263, 615], [1197, 615]] },
@@ -407,7 +407,7 @@ function onOtherRoad(x, z, self, pad = 0) {
   for (const r of Object.values(roads)) { if (r === self || r.foot && self || x < r.bb[0] - pad - 4 || x > r.bb[1] + pad + 4 || z < r.bb[2] - pad - 4 || z > r.bb[3] + pad + 4) continue; for (let i = 0; i < r.pts.length; i++) { const p = r.pts[i]; if ((p.x - x) ** 2 + (p.z - z) ** 2 < (r.w / 2 + pad) ** 2) return true; } }
   return false;
 }
-const YARDS = [[844.5, 432.1, 72, 13.5, .12], [887, 441, 20, 34, .12], [688, 440, 70, 110, .185]]; // open yards that lie over a mapped lane: no kerbs across them
+const YARDS = [[849, 554.3, 152, 37, .187], [844.5, 432.1, 72, 13.5, .12], [887, 441, 20, 34, .12], [688, 440, 70, 110, .185]]; // open yards that lie over a mapped lane: no kerbs across them
 function* buildRoads() {
   sampleRoads(); roadLevels();
   for (const r of Object.values(roads)) { yield;
@@ -692,17 +692,13 @@ function gridFront(S, w, d, fl, bay, key, sides = 'fb', out = .3) {
 function* faculty() {
   facultyMats(); const PI = Math.PI, E = { sg: 'E', kind: 'class', mix: ['class', 'lab', 'class', 'office'] }, V = (x0, z0, x1, z1) => Math.atan2(-(z1 - z0), x1 - x0);
 
-  lot(658, 512, 48, 14, .2, 8, 'asphalt'); lot(1112, 503, 48, 12, .2, 8, 'paver'); lot(1046, 468, 44, 15, PI / 2 + .13, 7, 'asphalt'); FLATS.push({ x: 1121.8 - OX, z: 470.8, w: 60, d: 76, r: .2 }, { x: 814 - OX, z: 493.1, w: 92, d: 92, r: .15 }); // each big court sits on one level
+  lot(658, 512, 48, 14, .2, 8, 'asphalt'); lot(1112, 503, 48, 12, .2, 8, 'paver'); lot(1046, 468, 44, 15, PI / 2 + .13, 7, 'asphalt'); FLATS.push({ x: 1118 - OX, z: 468, w: 58, d: 66, r: .2 }, { x: 814 - OX, z: 493.1, w: 92, d: 92, r: .15 }); // each big court sits on one level
   /* College of Engineering */
-  yield; { const S = bld(995, 468, 55, 12, .13, 4, 'engC', 'rRust', { ...E, gal: 1, trim: 'eOch', name: 'Aeroplane Building (College of Engineering)' }); for (let f = 1; f <= 4; f++) { S.box('eOch', 55.4, .4, .35, 0, f * 3.2 - .34, 6.1); S.box('eOch', 55.4, .4, .3, 0, f * 3.2 - .34, -6.1); } for (let i = 0; i <= 14; i++) S.box('eOch', .26, 12.8, .3, -27.5 + i * 55 / 14, 0, 6.05); for (const e of [-1, 1]) S.box('eCream', .4, 13, 12.4, e * 27.7, 0, 0);
-    S.ground('lawn', 54, 24, 2, 20, .07, 0, 4); S.box('hedgeR' in M ? 'hedgeR' : 'hedge', .9, .8, 24, 29.6, 0, 20, 0, true); for (const [x, z] of [[26, 11], [26, 18], [26, 25], [26, 32]]) { S.cyl('concrete', .17, .24, 9.5, x, 0, z, 10); S.cyl('white', .25, .27, 1.3, x, 0, z, 10); const l = []; for (let k = 0; k < 13; k++) { const a = k * .483, r = 1.5 + (k % 3) * .25; l.push(limb(.07, .3, [0, 0, 0], [Math.cos(a) * r, .7 - (k % 4) * .55, Math.sin(a) * r], 4)); } S.put('hedge', mergeRaw(l), x, 9.6, z); S.hard(.4, .4, x, z); }
-    // the aeroplane on its three legs, nose to the lawn, with three white poles in front
-const a = siteG(...S.w(-1, 14), S.rot); parkSpots.push({ x: a.x, z: a.z, r: S.rot, t: 'plane' }); a.box('slab', 7, .12, 1.8, 0, 0, 5.4); for (const x of [-2.4, 0, 2.4]) a.cyl('white', .06, .08, 5.5, x, .1, 5.4, 8); }
-  yield; { const S = bld(1000, 522, 64, 15, .17, 4, 'engW', 'rTeal', { ...E, mix: ['lab', 'class', 'office'], hip: 1, rh: 1.6, doorX: -13.33, reception: 10, recGen: vodaCafe, bareF: 1, name: 'Vodafone Block (Engineering Labs II)' }); gridFront(S, 64, 15, 4, 5.3, 'eOch'); S.sign('INTERNATIONAL STUDENTS OFFICE', '#1f7a43', '#ffffff', 5, .8, 18, 2.6, -8.1, PI); const t = site(1036, 506, .17); t.box('red', 1.5, 4.6, .35, 0, 0, 0, 0, true); t.sign('VODAFONE', '#d5261f', '#ffffff', 1.3, .5, 0, 3.4, .25); }
+  yield; sameLuck(engBamfo); // the Bamfo-Kwakye (Aeroplane) Building and its lawn: eng.js
+  yield; { const S = bld(993, 519.5, 64, 14, .187, 4, 'engW', 'rTeal', { ...E, mix: ['lab', 'class', 'office'], hip: 1, rh: 1.6, doorX: -13.33, reception: 10, recGen: vodaCafe, bareF: 1, name: 'Vodafone Block (Engineering Labs II)' }); gridFront(S, 64, 14, 4, 5.3, 'eOch'); S.sign('INTERNATIONAL STUDENTS OFFICE', '#1f7a43', '#ffffff', 5, .8, 18, 2.6, -7.6, PI); const t = site(1024, 498, .187); t.box('red', 1.5, 4.6, .35, 0, 0, 0, 0, true); t.sign('VODAFONE', '#d5261f', '#ffffff', 1.3, .5, 0, 3.4, .25); }
   kwamiCivil();
-  bld(958, 496, 20, 14, .15, 1, 'engW', 'rPale', { ...E });
   yield; { // Petroleum Building: five storeys round a court, brick-red screen panels on the end walls
-    const S = court(1120, 462, 52, 50, .2, 15, 5, 'engW', 'rPaleG', { ...E, mix: ['class', 'office', 'lab'], ...petroMats(), name: 'Petroleum Building' }); petroCourt(S); for (const e of [-1, 1]) { const f = siteG(...S.w(0, e * 17.5), S.rot + (e < 0 ? PI : 0)); gridFront(f, 52, 15, 5, 5.2, 'eOch', 'f'); for (let y = 1; y < 5; y++) for (const x of [-22.6, 22.6]) f.box('breezeB' in M ? 'breezeB' : 'rRed', 4.2, 1.7, .16, x, y * 3.2 + .7, 7.62); } for (const e of [-1, 1]) for (let y = 1; y < 5; y++) for (const z of [-18, -9, 9, 18]) S.box('rRed', .16, 1.6, 3.6, e * 26.1, y * 3.2 + .8, z); S.sign('PETROLEUM BUILDING', '#1f7a43', '#ffffff', 5, 1, 0, 3, 25.6); for (const e of [-1, 1]) for (let f = 1; f <= 5; f++) S.box('eOch', .3, .42, 50, e * 26.15, f * 3.2 - .3, 0); }
+    engMats(); const S = court(1115, 458.5, 50, 36.5, .2, 11.5, 5, 'engW', 'rPaleG', { ...E, mix: ['class', 'office', 'lab'], ...petroMats(), name: 'Petroleum Building' }); petroCourt(S); for (const e of [-1, 1]) { const f = siteG(...S.w(0, e * 12.5), S.rot + (e < 0 ? PI : 0)); gridFront(f, 50, 11.5, 5, 5, 'eOch', 'f'); for (let y = 1; y < 5; y++) for (const x of [-22.4, 22.4]) f.box('enBrz', 4.2, 1.7, .16, x, y * 3.2 + .7, 5.87); } for (const e of [-1, 1]) for (let y = 1; y < 5; y++) for (const z of [-14, 14]) S.box('enBrz', .16, 1.6, 3.6, e * 25.1, y * 3.2 + .8, z); S.sign('PETROLEUM BUILDING', '#1f7a43', '#ffffff', 5, 1, 0, 3, 18.85); for (const e of [-1, 1]) for (let f = 1; f <= 5; f++) S.box('eOch', .3, .42, 36.5, e * 25.15, f * 3.2 - .3, 0); }
   yield; { const t = site(1118, 421, .2); t.ground('slab', 58, 6, 0, 0, .09); t.put('rPaleG', gable(58, 6, 1.3, 0, .4), 0, 2.9, 0); for (let i = 0; i <= 11; i++) for (const z of [-2.8, 2.8]) { t.box('steel', .12, 2.9, .12, -28.5 + i * 5.18, 0, z); } for (let i = 0; i < 10; i++) { t.box('woodT', 3, .08, .9, -25.6 + i * 5.18, .72, 0); t.hard(3, .9, -25.6 + i * 5.18, 0, 0, .8); for (const z of [-.9, .9]) t.box('bench', 3, .45, .35, -25.6 + i * 5.18, 0, z); } t.label('Engineering study tent'); }
   yield; { // New Engineering Block: four ochre and cream storeys, open balconies with white rails towards the Petroleum Building (photo map)
     const S = bld(1118, 537, 29, 33, .2 + PI, 4, 'engW', 'rTeal', { ...E, gen: roomPlan, mix: ['class', 'lab', 'office'], hip: 12, rh: 4, bareF: 1, name: 'New Engineering Block' }), z = 16.5; for (const s of [-1, 1]) { S.box('eOch', 4.6, 13.4, 2.6, s * 12.3, 0, z + 1.3, 0, true); S.box('dark', .9, 11.6, .1, s * 10.7, .8, z + 2.62); for (let f = 1; f < 5; f++) { S.box('eOch', .3, .45, 33, s * 14.65, f * 3.2 - .3, 0); S.box('eCream', .96, .14, .12, s * 10.7, f * 3.2 - .2, z + 2.64); } for (let k = 0; k <= 6; k++) S.box('eOch', .3, 12.8, .4, s * 14.65, 0, -z + k * 5.5); }
@@ -712,11 +708,8 @@ const a = siteG(...S.w(-1, 14), S.rot); parkSpots.push({ x: a.x, z: a.z, r: S.ro
     for (const [X, Zz, a, b, n, m, fl] of [[1144, 533, 23, 23, 5, 5, 2], [1172, 526, 28, 38, 6, 7, 2]]) { const T = site(X, Zz, .2); T.ground('slab', a + 2, b + 2, 0, 0, .08); if (a > 25) T.label('Engineering extension (under construction)'); for (let f = 0; f < fl; f++) { for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const x = -a / 2 + i * a / (n - 1), y = -b / 2 + j * b / (m - 1); T.box('conc2', .4, 3.4, .4, x, f * 3.4, y); if (!f) T.hard(.4, .4, x, y); } T.box('conc2', a, .3, b, 0, f * 3.4 + 3.1, 0); } } }
   kumapley();
   wascal();
-  // the saw-tooth laboratories: white concrete gallows frames over green folding doors, a covered walk all along the street
-  yield; { const S = site(851, 556, .12); shell(S, 148, 30, 1, 'fLab', { open: 'work', kind: 'lab' }); S.label('College of Engineering Laboratories'); for (let i = 0; i < 24; i++) S.put(i % 2 ? 'rBlue' : 'white', new THREE.BoxGeometry(5.8, .2, 31), -71 + i * 6.2, 4.1, 0, 0, 0, .28);
-    for (const e of [-1, 1]) { for (let i = 0; i < 24; i++) { const x = -71.3 + i * 6.2; if (Math.abs(x) > 3.6) S.box('labG', 5.6, 2.5, .12, x, .1, e * 15.12); for (let k = 0; k < 4; k++) if (Math.abs(x) > 3.6) S.box('dark', .9, .5, .06, x - 2.1 + k * 1.4, 1.6, e * 15.2); if (i % 2 === 0) { S.box('white', .4, 5.4, .5, x - 3.1, 0, e * 17.6, 0, Math.abs(x - 3.1) > 2.5); S.box('white', .4, .5, 3, x - 3.1, 4.9, e * 16.4); S.put('white', new THREE.BoxGeometry(5, .25, 3.2), x - .8, 5.7, e * 16.3, 0, 0, -.42); } } S.box('steel', 148, .14, 3, 0, 2.95, e * 16.6); S.ground('slab', 148, 3, 0, e * 16.6, .1); }
-    S.sign('HIGH VOLTAGE LAB', '#1d1d1b', '#e58a2a', 1.6, 1.1, -74.1, 2.5, 4, -PI / 2); S.sign('ELECTRICAL ENGINEERING LABORATORY', '#e08a2e', '#241d14', 2.6, 1, -76.5, 1.7, -14, -PI / 2); }
-  bld(879, 589.1, 109, 19, .15, 2, 'engW', 'rGrey', { ...E, kind: 'lab', mix: ['lab'], name: 'Engineering Workshops' }); bld(795, 598, 24, 12, .12, 1, 'engW', 'rRust', { ...E });
+  yield; sameLuck(engLabs); // the saw-tooth laboratories and the workshops: eng.js
+  bld(795, 598, 24, 12, .12, 1, 'engW', 'rRust', { ...E });
 
   /* College of Science: Aboagye Menyeh Complex, five white storeys with yellow parapets round two courts, a drive-through under the front */
   scienceComplex();

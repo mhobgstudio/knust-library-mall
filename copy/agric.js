@@ -240,10 +240,10 @@ function agBlocks(S, ax, q, a, b, y) { // gallery parapet of cream blocks set in
 }
 
 /* ---- inside */
-function agIn(E, keys, hall) {
-  for (const key of keys) { const R = AGR[key], D = R.D, H = AG.F - .2, P = agMap(R), I = agBox(R, (k, x0, x1, y0, y1, z0, z1, h) => E.box(k, (x0 + x1) / 2, y0, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, h)), rn = rng(key.charCodeAt(1) * 31 + key.length);
+function agIn(E, keys, hall, only) {
+  for (const key of keys) { const R = AGR[key] || ENR[key], D = R.D, H = AG.F - .2, P = agMap(R), I = agBox(R, (k, x0, x1, y0, y1, z0, z1, h) => E.box(k, (x0 + x1) / 2, y0, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, h)), rn = rng(key.charCodeAt(1) * 31 + key.length);
     const lk = R.ax === 1 ? [0, Math.PI, -Math.PI / 2, Math.PI / 2] : [Math.PI / 2, -Math.PI / 2, Math.PI, 0]; if (R.s < 0) { [lk[0], lk[1]] = [lk[1], lk[0]]; } const seat = (u, v, y, d, c, wood) => { const [x, z] = P(u, v); wood ? E.wchair(x, y, z, lk[d]) : E.chair(x, y, z, lk[d], c); }, T = { I, seat, D, H, rn, E, P };
-    for (const f of R.fl || [0, 1]) { const y = AG.Y[f], all = agRooms(R, f), last = all[all.length - 1], back = agWins(R, f); for (const r of all) { const a = r.a + .1, b = r.b - .1, [xa, za] = P(a, .1), [xb, zb] = P(b, D - .1), q = [Math.min(xa, xb), Math.max(xa, xb), Math.min(za, zb), Math.max(za, zb)];
+    for (const f of R.fl || [0, 1]) { const y = AG.Y[f], all = agRooms(R, f), last = all[all.length - 1], back = agWins(R, f); for (const r of all) { if (only && !only(r)) continue; const a = r.a + .1, b = r.b - .1, [xa, za] = P(a, .1), [xb, zb] = P(b, D - .1), q = [Math.min(xa, xb), Math.max(xa, xb), Math.min(za, zb), Math.max(za, zb)];
       E.floor('chFl', ...q, y + .012); E.ceil('chCeil', ...q, y + H); I('chIn', r.b - (r === last ? .16 : .08), r.b + (r === last ? 0 : .08), y, y + H, .1, D - .1, true); if (r === all[0]) I('chIn', r.a, r.a + .1, y, y + H, .1, D - .1, true);
       for (const h of [...chHoles(r).filter(h => h[4] === 'w').map(h => [...h, .07]), ...back.filter(h => h[0] > r.a && h[0] < r.b).map(h => [...h, D - .13])]) { const v = h[5]; I('chGlI', h[0] - h[1] / 2 + .05, h[0] + h[1] / 2 - .05, y + h[2] + .05, y + h[3] - .05, v, v + .03); for (const e of [-1, 0, 1]) I('agWh', h[0] + e * (h[1] / 2 - .03) - .03, h[0] + e * (h[1] / 2 - .03) + .03, y + h[2], y + h[3], v - .02, v + .05); }
       for (const v of [D * .3, D * .7]) for (let u = a + 1.6; u < b - .8; u += 3.2) I('tube', u - .6, u + .6, y + H - .09, y + H - .04, v - .05, v + .05); for (let u = a + 1.9; u < b - 1; u += 4) { const [x, z] = P(u, D / 2); ceilFan(E, x, y + .2, z); }
