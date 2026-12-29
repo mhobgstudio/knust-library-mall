@@ -729,9 +729,8 @@ function* faculty() {
   /* Pharmacy */
   pharmacyRanges(bld(862, 364, 84, 14, .1, 4, 'phW', 'rRust', { ...E, rh: 1.4, mix: ['lab', 'class', 'office'], name: 'Faculty of Pharmacy', doorX: 22, doorW: 5, bareF: 1 }), bld(836.5, 410.7, 54, 14, .19, 3, 'phW', 'rRust', { ...E, rh: 1.4, reception: 9, recGen: pharmLibrary, name: 'Tackie Building (Pharmacy library)' })); pharmacyHall(E); 
 
-  /* T. Owusu Ansah Complex (Faculty of Social Sciences): ochre bands stepping out over a glazed ground floor */
-  yield; { const S = bld(985.3, 320.8, 68, 13, .19, 3, 'ansW', 'flat', { ...E, desk: 'grey', mix: ['class', 'office'], top: 'oAns', name: 'Faculty of Social Sciences (T. Owusu Ansah Complex), Dean of Humanities' }), L = bld(942.5, 328.7, 18, 13, .19, 3, 'ansW', 'flat', { ...E, mix: ['office'], top: 'oAns' }); for (const [b, w] of [[S, 68], [L, 18]]) { for (const e of [-1, 1]) { b.box('oAns', w + .4, 1.05, .5, 0, 2.7, e * 6.7); b.box('oAns', w + 2.6, 1.3, 1.7, 0, 5.75, e * 7.2); b.box('eCream', w + 2.8, .12, 1.8, 0, 6.35, e * 7.2); b.box('oAns', w + 3.6, 1.7, 2.4, 0, 9.2, e * 7.5); for (let i = 0; i <= Math.round(w / 8); i++) b.box('eCream', .5, 6, .5, -w / 2 + i * w / Math.round(w / 8), 0, e * 6.75, 0, false); } for (const e of [-1, 1]) { b.box('oAns', 1.6, 1.3, 14, e * (w / 2 + .8), 5.75, 0); b.box('oAns', 2, 1.7, 15, e * (w / 2 + 1), 9.2, 0); b.box('oAns', .5, 1.05, 13.4, e * (w / 2 + .2), 2.7, 0); } }
-    S.sign('T. OWUSU ANSAH COMPLEX', '#1f7a43', '#ffffff', 4.4, 1.5, -30, 3.2, -7.1, PI); S.ground('lawn', 60, 12, 0, -14.5, .07, 0, 4); S.ground('slab', 2.6, 15, 0, -14.5, .11); }
+  /* College of Humanities and Social Sciences: old Social Sciences block, T. Owusu Ansah Complex, new Faculty complex */
+  yield; sameLuck(socialBuild); // social.js
 
   /* N Block and the planning, architecture and studio blocks */
   nBlock();
@@ -1115,8 +1114,7 @@ function* buildCampus() { // yields between the precincts, so the browser gets a
   eastMats(); caselyHayford(); lot(724, 245, 74, 12, 0, 9, 'paver');
   { const t = site(735, 122); for (let i = 0; i < 12; i++) for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) t.box(i % 2 ? 'white' : 'red', .22, 5, .22, a * (2.4 - i * .17), i * 5, b * (2.4 - i * .17)); }
   bld(861, 91, 34, 28, -.25, 1, 'tArt', 'rPale'); bld(822, 79, 30, 11, PI / 2 - .2, 1, 'tScience', 'rRust'); bld(756, 118, 34, 20, PI / 2, 1, 'tPharm', 'rGreen', { hip: 8, rh: 4 }); bld(734, 147, 22, 15, PI / 2, 1, 'tPetro', 'rRust');
-  centralBlock();
-  evansAmfom(); dressings(); dressings5(NT); dressings6(NT); socialSciences();
+  evansAmfom(); dressings(); dressings5(NT); dressings6(NT);
   yield* faculty();
   for (const [a, b, f] of [[1172, 92, 4], [1120, 122, 4]]) bld(a, b, 38, 15, .2, f, 'fCream', 'rTeal', { hip: 6 });
 
