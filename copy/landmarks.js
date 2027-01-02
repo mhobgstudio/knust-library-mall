@@ -99,7 +99,7 @@ function buildLandmarks() {
     univPool(S); }
 
   /* ---- Africa Hall: mosaic plinth figure and the bird on the lawn ---- */
-  { const a = G.africa; textMat('mosaic', 256, 256, (c, W, H) => { const P = ['#c8502a', '#e0a02a', '#2f6f8f', '#f0e6cf', '#5a2f20', '#2f7a4c']; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { c.fillStyle = P[(x * 7 + y * 3 + ((x ^ y) >> 1)) % 6]; c.fillRect(x * 16 + 1, y * 16 + 1, 14, 14); } }); a.box('mosaic', 1.7, 1.5, 1.7, -8, 0, 27, 0, true); a.box('white', 1.9, .14, 1.9, -8, 1.5, 27); placeG(a, 'castStone', figureG({ skirt: 1, j: { eL: [.34, 1.62, 0], hL: [.13, 1.88, .02], eR: [-.3, 1.2, .12], hR: [-.1, 1.12, .27] } }), -8, 1.64, 27, 1.25); a.put('castStone', ball(.3, 0, 0, 0, 1, .7, 1), -8, 4.12, 27); }
+  { const a = G.africa; textMat('mosaic', 256, 256, (c, W, H) => { const P = ['#c8502a', '#e0a02a', '#2f6f8f', '#f0e6cf', '#5a2f20', '#2f7a4c']; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { c.fillStyle = P[(x * 7 + y * 3 + ((x ^ y) >> 1)) % 6]; c.fillRect(x * 16 + 1, y * 16 + 1, 14, 14); } }); a.box('mosaic', 1.7, 1.5, 1.7, -8, 0, 19.6, 0, true); a.box('white', 1.9, .14, 1.9, -8, 1.5, 19.6); placeG(a, 'castStone', figureG({ skirt: 1, j: { eL: [.34, 1.62, 0], hL: [.13, 1.88, .02], eR: [-.3, 1.2, .12], hR: [-.1, 1.12, .27] } }), -8, 1.64, 19.6, 1.25); a.put('castStone', ball(.3, 0, 0, 0, 1, .7, 1), -8, 4.12, 19.6); }
 
   tourCourts(); tour2(); tour3(); // rooms.js
   /* ---- Main administration: the long car-park canopies on zig-zag trusses ---- */
