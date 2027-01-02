@@ -181,12 +181,16 @@ const jumTime = { value: 0 };
 function jumMesh(list, sister) {
   const n = list.length, g = jumBody(sister), c = new THREE.Color(), col = k => { const a = new Float32Array(n * 3); list.forEach((s, i) => c.set(s.look[k]).toArray(a, i * 3)); return new THREE.InstancedBufferAttribute(a, 3); };
   for (const [name, k] of [['c0', 'top'], ['c1', 'legs'], ['c2', 'skin'], ['c3', 'head']]) g.setAttribute(name, col(k));
-  const mat = new THREE.MeshStandardMaterial({ roughness: .95 }); mat.onBeforeCompile = s => {
-    s.uniforms.uT = jumTime; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float slot; attribute vec3 c0, c1, c2, c3; uniform float uT; varying vec3 vC;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvC = slot < .5 ? c0 : slot < 1.5 ? c1 : slot < 2.5 ? c2 : c3; { float f = float(gl_InstanceID) * 2.4, k = position.y * position.y; transformed.x += sin(uT * .5 + f) * .012 * k; transformed.z += sin(uT * .8 + f * 1.7) * .01 * k; }');
+  { const a = new Float32Array(n * 2); list.forEach((s, i) => { a[i * 2] = s.turn; a[i * 2 + 1] = s.up; }); g.setAttribute('face', new THREE.InstancedBufferAttribute(a, 2)); }
+  const neck = sister ? ['.62', '.84'] : ['.72', '.82'], mat = new THREE.MeshStandardMaterial({ roughness: .95 }); mat.onBeforeCompile = s => {
+    s.uniforms.uT = jumTime; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float slot; attribute vec3 c0, c1, c2, c3; attribute vec2 face; uniform float uT; varying vec3 vC;\nvec3 turnHead(vec3 p, float w) { float a = face.x * w, e = -face.y * w, c = cos(a), s = sin(a), d = cos(e), t = sin(e); p = vec3(p.x, p.y * d - p.z * t, p.y * t + p.z * d); return vec3(p.x * c + p.z * s, p.y, p.z * c - p.x * s); }')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nfloat hw = smoothstep(' + neck[0] + ', ' + neck[1] + ', position.y); objectNormal = turnHead(objectNormal, hw);')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvC = slot < .5 ? c0 : slot < 1.5 ? c1 : slot < 2.5 ? c2 : c3; { float f = float(gl_InstanceID) * 2.4, k = position.y * position.y; transformed.x += sin(uT * .5 + f) * .012 * k; transformed.z += sin(uT * .8 + f * 1.7) * .01 * k; vec3 o = vec3(0., ' + neck[1] + ', .095); transformed = o + turnHead(transformed - o, hw); }');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vC;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vC;'); };
   const m = new THREE.InstancedMesh(g, mat, n); m.receiveShadow = true; list.forEach((s, i) => { s.m = m; s.i = i; jumShow(s, true); }); m.computeBoundingSphere(); return m;
 }
+/* Everybody listens with the face to the imam. The body turns part of the way, so that the knees of a full row do not meet, and the head does the rest. */
+function jumFace(s) { const S = KIC.S, m = KIC.minbar, dx = m.x + .6 - s.lx, dz = m.z + .42 - s.lz, a = Math.atan2(-dx, -dz), b = Math.max(-.72, Math.min(.72, a * .62)); s.yaw = S.rot + Math.PI + b + (s.yaw - S.rot - Math.PI) * .25; s.turn = a - (s.yaw - S.rot - Math.PI); s.up = Math.max(-.35, Math.min(.22, Math.atan2(KIC.G + 1.85 - s.y - .95, Math.hypot(dx, dz)))); }
 const jumDir = new THREE.Vector3(), jumO = new THREE.Object3D(); function jumShow(s, yes) { jumO.position.set(s.x, s.y, s.z); jumO.rotation.y = s.yaw; jumO.scale.setScalar(yes ? s.look.h : 0); jumO.updateMatrix(); s.m.setMatrixAt(s.i, jumO.matrix); s.m.instanceMatrix.needsUpdate = true; }
 
 /* ---------- the rows: brothers on the ground floor, sisters upstairs, all facing the qibla ---------- */
@@ -202,16 +206,16 @@ function jumSeats() {
   const of = l => l[Math.floor(r() * l.length)]; const wear = s => { const skin = of(SKIN), k = r();
     if (s.fem) { const c = of(KIC_ROBE), h = of([...KIC_SCARF, 0xb9a58c, 0x17181d, 0xc9c2b4]); s.look = { top: c, legs: c, skin, head: h, h: .9 + r() * .06, robe: 'abaya' }; }
     else if (k < .68) { const c = of(thobe); s.look = { top: c, legs: c, skin, head: of(cap), h: .95 + r() * .08, robe: 'thobe' }; } else s.look = { top: of(shirt), legs: of([0x24262c, 0x33405a, 0x4a4238, 0x6a6458]), skin, head: r() < .4 ? of(cap) : 0x17120f, h: .95 + r() * .08, robe: 0 }; }; all.forEach(wear);
-  JUM.free = []; JUM.seats = all.filter(s => { if (r() > .07) return true; JUM.free.push(s); return false; });
+  all.forEach(jumFace); JUM.free = []; JUM.seats = all.filter(s => { if (r() > .07) return true; JUM.free.push(s); return false; });
   // a few people also pray in the corridors. Short rows on their own mats along the outer side, a way through left free beside them
   const hard = s => solids.some(b => { if (b.y0 > s.y + 1 || b.h < s.y + .1) return false; const dx = s.x - b.x, dz = s.z - b.z; return Math.abs(dx * b.c - dz * b.s) < b.hw + .34 && Math.abs(dx * b.s + dz * b.c) < b.hd + .5; });
   const cor = [...area(-12.75, -11.95, -6.3, -1.1, y, 1.3), ...area(8.9, 10.4, -5.6, -.5, y, 1.3), ...area(-12.75, -11.95, -6.3, -1.1, K.F2 + .014, 1.3, null, true), ...area(12.4, 13.9, -3.2, .8, K.F2 + .014, 1.3, null, true)].filter(s => !hard(s) && !(s.y < 2 && s.lx > -12.4 && s.lx < 0 && s.lz < -2) && r() > .2);
-  for (const s of cor) { s.cor = 1; wear(s); (r() > .1 ? JUM.seats : JUM.free).push(s); }
+  for (const s of cor) { s.cor = 1; wear(s); jumFace(s); (r() > .1 ? JUM.seats : JUM.free).push(s); }
 }
 function jumMats(g) { // a mat of one's own for everyone in the corridors: border, field and a pointed arch towards the qibla
   const l = [...JUM.seats, ...JUM.free].filter(s => s.cor), c = new THREE.Color(), arch = new THREE.Shape(); arch.moveTo(-.2, -.42); arch.lineTo(.2, -.42); arch.lineTo(.2, .16); arch.quadraticCurveTo(.18, .32, 0, .42); arch.quadraticCurveTo(-.18, .32, -.2, .16); arch.closePath();
   const parts = [[new THREE.BoxGeometry(.66, .01, 1.16), 0, 0], [new THREE.PlaneGeometry(.56, 1.04).rotateX(-Math.PI / 2), .006, 1], [new THREE.ShapeGeometry(arch, 6).rotateX(-Math.PI / 2).rotateY(Math.PI), .007, 2]], C = [[0x7a2b22, 0xb98a4a, 0x7a2b22], [0x1f4a3a, 0xcdbb8a, 0x2c6a52], [0x27365c, 0xb7a06a, 0x3a4f80], [0x5a2540, 0xc9a58a, 0x7c3a58]];
-  for (const [q, h, k] of parts) { const m = new THREE.InstancedMesh(q, new THREE.MeshStandardMaterial({ roughness: 1 }), l.length); l.forEach((s, i) => { jumO.position.set(s.x + Math.sin(s.yaw) * .22, s.y + h, s.z + Math.cos(s.yaw) * .22); jumO.rotation.y = KIC.S.rot + Math.PI; jumO.scale.setScalar(1); jumO.updateMatrix(); m.setMatrixAt(i, jumO.matrix); m.setColorAt(i, c.set(C[(i * 5 + (i >> 2)) % 4][k])); }); m.receiveShadow = true; m.computeBoundingSphere(); g.add(m); }
+  for (const [q, h, k] of parts) { const m = new THREE.InstancedMesh(q, new THREE.MeshStandardMaterial({ roughness: 1 }), l.length); l.forEach((s, i) => { jumO.position.set(s.x - Math.sin(KIC.S.rot) * .22, s.y + h, s.z - Math.cos(KIC.S.rot) * .22); jumO.rotation.y = KIC.S.rot + Math.PI; jumO.scale.setScalar(1); jumO.updateMatrix(); m.setMatrixAt(i, jumO.matrix); m.setColorAt(i, c.set(C[(i * 5 + (i >> 2)) % 4][k])); }); m.receiveShadow = true; m.computeBoundingSphere(); g.add(m); }
 }
 function jumBuild(scene) {
   jumSeats(); const S = KIC.S, low = JUM.seats.filter(s => !s.fem), up = JUM.seats.filter(s => s.fem), g = new THREE.Group(); g.add(jumMesh(low.filter(s => s.lz < 0)), jumMesh(low.filter(s => s.lz > 0)), jumMesh(up, true)); jumMats(g);
@@ -292,11 +296,11 @@ function jumTick(dt) {
   // the closest worshippers, seen or beside you, become full figures
   if ((JUM.pickT -= dt) < 0) { JUM.pickT = .25; const c = cam.position, best = [], look = cam.getWorldDirection(jumDir); for (const s of JUM.seats) { const d = Math.hypot(s.x - c.x, s.z - c.z) + Math.abs(s.y + 1.2 - c.y) * 2; s.d = d + ((s.x - c.x) * look.x + (s.z - c.z) * look.z < -.2 ? 5 : 0) - (JUM.near.includes(s) ? .5 : 0); if (s.d < 11) best.push(s); } best.sort((a, b) => a.d - b.d); best.length = Math.min(best.length, JUM.near.length); const keep = new Set(best);
     JUM.near.forEach((s, i) => { if (s && !keep.has(s)) { jumShow(s, true); JUM.near[i] = null; e.hide(e.rec + 1 + i); } else if (s) keep.delete(s); }); for (const s of keep) { const i = JUM.near.indexOf(null), L = s.look; JUM.near[i] = s; jumShow(s, false); dress(e.rec + 1 + i, { fem: !!s.fem, hs: s.fem ? 1 : 0, sk: false, face: s.fem ? 0 : s.i % 2, cut: 0, h: L.h, skin: L.skin, shirt: L.top, legs: L.legs, shoe: L.skin, hair: L.head, bag: 0, hasBag: false, robe: L.robe, robeC: L.top, scarfC: L.head }); } }
-  JUM.near.forEach((s, i) => { if (s) { poseRig(rigs[e.rec + 1 + i], s.x, s.y, s.z, s.yaw, 0, 0, 5); commitRig(e.rec + 1 + i); } });
+  JUM.near.forEach((s, i) => { if (s) { const R = rigs[e.rec + 1 + i]; poseRig(R, s.x, s.y, s.z, s.yaw, 0, 0, 5); R.torso.rotation.y = s.turn * .25; R.head.rotation.order = 'YXZ'; R.head.rotation.set(-s.up - .1, s.turn * .75 + Math.sin(jumTime.value * .31 + i) * .03, 0); commitRig(e.rec + 1 + i); } });
   // people are solid enough to walk around, soft enough not to trap you
   if (!P.sitting && !P.car) { let hit = 0; for (const s of JUM.seats) { if (Math.abs(s.y - P.y) > 1) continue; const fx = s.x + Math.sin(s.yaw) * .1, fz = s.z + Math.cos(s.yaw) * .1, dx = P.x - fx, dz = P.z - fz, d = Math.hypot(dx, dz); if (d < .5 && d > .001) { const k = (.5 - d) / d * Math.min(1, dt * 12); P.x += dx * k; P.z += dz * k; hit = 1; } } if (hit) e.resolve(); }
 }
-function jumSit() { // the nearest free place on this floor, facing the qibla; otherwise where you stand
+function jumSit() { // the nearest free place on this floor, facing the imam; otherwise where you stand
   const { P } = JUM.env, fem = !!JUM.env.fem(); if (fem !== P.y > KIC.F2 - 1 && KIC.S) { JUM.env.toast(fem ? 'The sisters sit upstairs' : 'The brothers sit downstairs', fem ? 'Take the stairs to the first floor.' : 'Find a place in the hall or the lobby.', 4); return false; }
-  let b = null, d = 4; for (const s of JUM.free) { const e = Math.hypot(s.x - P.x, s.z - P.z); if (Math.abs(s.y - P.y) < 1 && e < d) { d = e; b = s; } } if (b) { P.x = b.x; P.z = b.z; } P.yaw = KIC.S.rot + Math.PI; P.sitting = true; P.v = 0; return true;
+  let b = null, d = 4; for (const s of JUM.free) { const e = Math.hypot(s.x - P.x, s.z - P.z); if (Math.abs(s.y - P.y) < 1 && e < d) { d = e; b = s; } } if (b) { P.x = b.x; P.z = b.z; } { const S = KIC.S, m = S.w(KIC.minbar.x + .6, KIC.minbar.z + .42); P.yaw = Math.atan2(m[0] - P.x, m[1] - P.z); } P.sitting = true; P.v = 0; return true;
 }
