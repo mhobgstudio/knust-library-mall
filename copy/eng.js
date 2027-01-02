@@ -27,7 +27,7 @@ const engAway = (S, p) => { const [x, z] = S.w(p[0], p[1]); return [x + OX, z, p
 /* ---------- the laboratories ---------- */
 function engLabs() {
   engMats(); const S = EN.L = siteG(849 - OX, 554.3, EN.R), PI = Math.PI, bx = outBox(S), hs = (w, d, x, z, a, b) => hardY(S, w, d, x, z, 0, a, b), { bar } = agKit(S), G = .15, Z = 15, TOP = 4.95;
-  { const [x, z] = S.w(0, 12); FLATS.push({ x, z, w: 172, d: 84, r: S.rot, h: .45 }); }
+  { const [x, z] = S.w(0, 12); FLATS.push({ x, z, w: 172, d: 84, r: S.rot, h: -1.5 }); }
   const D = framer(bx, hs, 3.2, { fr: 'agWh', gl: 'agGl', tr: .5, cols: w => w > 2.6 ? 4 : w > 1.4 ? 2 : 1 });
   // a run of folding doors along z = q (ax 1) or x = q (ax 2); e: which way is outside; op: middles of the open ones
   const doors = (ax, q, a, b, e, op = []) => { const p = (k, u0, u1, y0, y1, o0, o1, h) => { const c = q + e * o0, d = q + e * o1, m = Math.min(c, d), n = Math.max(c, d); ax === 1 ? bx(k, u0, u1, y0, y1, m, n, h) : bx(k, m, n, y0, y1, u0, u1, h); }; const n = Math.round((b - a) / 1.02), w = (b - a) / n; let run = a; const close = to => { if (to > run + .1) { p('enTeal', run, to, G, 2.85, -.06, .06, true); } };
