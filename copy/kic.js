@@ -297,7 +297,7 @@ function kicLot(S) {
   for (let i = 0; i <= 4; i++) line(.1, 5, -12.9 + i * 2.5, -7.5); for (const v of [-10, -5]) line(10.1, .1, -7.9, v); for (let i = 0; i <= 4; i++) line(.1, 4.8, 6.4 + i * 2.7, -6.4);
   for (const [a, b] of [[-11.5, 1.2], [12.8, 17.2]]) C.box('kConc', b - a, .15, .2, (a + b) / 2, 0, 8.1); C.box('kConc', .2, .15, 17, 17.25, 0, -.5); C.box('kConc', .2, .15, 17, -17, 0, -2.8);
   car(-10.7, 4.9, 'titan', 0x16181b, 1); car(-7.7, 5.2, 'royale', 0xf1f0ec); car(-4.7, 4.9, 'titan', 0xb98a2c); car(-1.7, 5.2, 'royale', 0x16181b, 1); car(14.3, 4.9, 'titan', 0x6b1218, 1);
-  car(-11.65, -7.5, 'hyper', 0xe0521a); car(-9.15, -7.5, 'gt', 0x101114, 1); car(-4.15, -7.5, 'super', 0x1f52b0); car(7.75, -6.4, 'hyper', 0xe9e9e6, 1); car(10.45, -6.4, 'royale', 0x0f3d2c); car(13.15, -6.4, 'gt', 0xa8121c, 1); car(15.85, -6.4, 'super', 0xf2c230);
+  car(-11.65, -7.5, 'hyper', 0xe0521a); car(-9.15, -7.5, 'gt', 0x101114, 1); car(-4.15, -7.5, 'super', 0x1f52b0); car(7.75, -6.4, 'f1', 0xc8102e); car(10.45, -6.4, 'royale', 0x0f3d2c); car(13.15, -6.4, 'gt', 0xa8121c, 1); car(15.85, -6.4, 'hyper', 0xe9e9e6, 1); car(-6.65, -7.5, 'tesla', 0xf1f2ee);
   shadeTree(C, -15, 11.5, .5); shadeTree(C, 15.5, 11.5, .5);
 }
 /* ---------- rooms: made when you come near, removed when you leave ---------- */
