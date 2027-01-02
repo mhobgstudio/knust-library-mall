@@ -13,10 +13,10 @@ const WHY = { full: 'That room is full. It holds 12 players. ', out: 'The person
 class SiteRoom {
   constructor() { addEventListener('pagehide', () => this.#ws?.close(1000)); const back = () => { if (!this.#ws && this.code && !document.hidden) { clearTimeout(this.#timer); this.#open(); } }; document.addEventListener('visibilitychange', back); addEventListener('online', back); } // closing the page takes the player out at once
   order(what, id) { if (this.own && this.#ws?.readyState === 1) this.#ws.send(JSON.stringify([what, id])); } // kick, block or unblock, for the one who made the room
-  code = ''; why = ''; own = false; blocked = []; #ws = null; #tries = 0; #timer = 0; #beat = 0; #peers = new Set(); #conn = () => {}; #seen = () => {}; #heard = () => {}; #told = () => {};
+  code = ''; why = ''; own = false; blocked = []; #ws = null; #tries = 0; #timer = 0; #beat = 0; #peers = new Set(); #conn = () => {}; #seen = () => {}; #heard = () => {}; #told = () => {}; #move = () => {};
   onVoice(f) { this.#heard = f; } // f(peer, sound)
   voice(b) { if (this.#ws?.readyState === 1 && this.#ws.bufferedAmount < 20000) this.#ws.send(b); }
-  onConnection(f) { this.#conn = f; } onPeers(f) { this.#seen = f; }
+  onConnection(f) { this.#conn = f; } onPeers(f) { this.#seen = f; } onMove(f) { this.#move = f; } // the moderator merged this room into another: join that one
   onTalk(f) { this.#told = f; } // f(peer, talk): a talk with one of the game's people, for everybody in the room
   tellTalk(b) { if (this.#ws?.readyState === 1) this.#ws.send(JSON.stringify(['talk', b])); }
   presence({ k }) { if (this.#ws?.readyState === 1) this.#ws.send(JSON.stringify(k)); return Promise.resolve(); }
@@ -26,9 +26,31 @@ class SiteRoom {
   #open() {
     const w = this.#ws = new WebSocket((window.FRIENDS_URL || 'wss://knust-friends.mhobgstudio.workers.dev') + '/' + this.code + '?v=2&key=' + MY_KEY + (madeRooms().includes(this.code) ? '&made' : '')); let last = Date.now(); w.binaryType = 'arraybuffer';
     w.onopen = () => { if (w !== this.#ws) return; last = Date.now(); this.#beat = setInterval(() => { if (Date.now() - last > 70000) w.close(); else if (w.readyState === 1) w.send('ping'); }, 25000); this.#conn(true); };
-    w.onmessage = e => { if (w !== this.#ws) return; last = Date.now(); this.#tries = 0; if (e.data === 'pong') return; if (typeof e.data !== 'string') { if (e.data.byteLength > 12) this.#heard(String.fromCharCode(...new Uint8Array(e.data, 0, 8)), e.data.slice(8)); return; } let m; try { m = JSON.parse(e.data); } catch { return; } if (m.talk) return this.#told(m.talk.peer, m.talk.b); if ('own' in m) this.own = !!m.own; if (Array.isArray(m.blocked)) { this.blocked = m.blocked; this.#conn(true); }
+    w.onmessage = e => { if (w !== this.#ws) return; last = Date.now(); this.#tries = 0; if (e.data === 'pong') return; if (typeof e.data !== 'string') { if (e.data.byteLength > 12) this.#heard(String.fromCharCode(...new Uint8Array(e.data, 0, 8)), e.data.slice(8)); return; } let m; try { m = JSON.parse(e.data); } catch { return; } if (m.join && ROOM_CODE.test(m.join) && m.join !== this.code) return this.#move(m.join); if (m.talk) return this.#told(m.talk.peer, m.talk.b); if ('own' in m) this.own = !!m.own; if (Array.isArray(m.blocked)) { this.blocked = m.blocked; this.#conn(true); }
       const peers = (m.peers || []).map(p => ({ peer: p.peer, kind: 'viewer', presence: { k: p.k } })), left = (m.left || []).map(peer => ({ peer })); for (const p of peers) this.#peers.add(p.peer); for (const p of left) this.#peers.delete(p.peer); this.#seen({ peers, left }); };
     w.onclose = e => { if (w !== this.#ws) return; this.#ws = null; const end = { 4001: 'full', 4003: 'other', 4005: 'out', 4006: 'blocked' }[e.code]; if (end) { this.why = end; this.code = ''; try { sessionStorage.removeItem(ROOM_KEEP); } catch (e) {} return this.#off(); } this.#off(); this.#timer = setTimeout(() => this.#open(), Math.min(20000, 1000 * 2 ** this.#tries++)); };
+  }
+}
+
+/* ---------- the whole campus, for an unseen moderator ----------
+   Every player keeps a quiet second line to the server and reports where they are, whether or not they joined a room, so a moderator with the secret word can see everyone at once.
+   A plain player only sends on this line and receives nothing back. The moderator is a ghost: no figure, no sound of their own, never shown; the start screen tells players a moderator may watch. */
+class WorldLink {
+  #ws = null; #timer = 0; #beat = 0; #tries = 0; #peers = new Set(); #seen = () => {};
+  admin = false; onOpen = () => {};
+  constructor(adminKey) { this.adminKey = adminKey || ''; this.admin = !!this.adminKey; addEventListener('pagehide', () => this.#ws?.close(1000)); const back = () => { if (!this.#ws && !document.hidden) { clearTimeout(this.#timer); this.#open(); } }; document.addEventListener('visibilitychange', back); }
+  onPeers(f) { this.#seen = f; }
+  start() { if (ON_SITE) this.#open(); }
+  stop() { clearTimeout(this.#timer); const w = this.#ws; this.#ws = null; if (w) w.close(1000); clearInterval(this.#beat); const left = [...this.#peers].map(peer => ({ peer })); this.#peers.clear(); this.#seen({ peers: [], left }); }
+  send(k) { if (this.#ws?.readyState === 1) try { this.#ws.send(JSON.stringify(k)); } catch (e) {} }
+  #open() {
+    const base = window.FRIENDS_URL || 'wss://knust-friends.mhobgstudio.workers.dev', path = window.ONLY === 'kic' ? 'kic/all' : 'all';
+    const w = this.#ws = new WebSocket(base + '/' + path + '?v=2&key=' + MY_KEY + (this.admin ? '&admin=' + encodeURIComponent(this.adminKey) : '')); w.binaryType = 'arraybuffer'; let last = Date.now();
+    w.onopen = () => { if (w !== this.#ws) return; last = Date.now(); this.#tries = 0; this.#beat = setInterval(() => { if (Date.now() - last > 70000) w.close(); else if (w.readyState === 1) w.send('ping'); }, 25000); this.onOpen(); };
+    w.onmessage = e => { if (w !== this.#ws) return; last = Date.now(); if (e.data === 'pong' || typeof e.data !== 'string') return; let m; try { m = JSON.parse(e.data); } catch (e) { return; } if (m.ok) return;
+      const peers = (m.peers || []).map(p => ({ peer: p.peer, kind: 'viewer', presence: { k: p.k } })), left = (m.left || []).map(peer => ({ peer })); for (const p of peers) this.#peers.add(p.peer); for (const p of left) this.#peers.delete(p.peer); this.#seen({ peers, left }); };
+    w.onclose = e => { if (w !== this.#ws) return; this.#ws = null; clearInterval(this.#beat); if (e.code === 4001 || e.code === 4002) return; this.#timer = setTimeout(() => this.#open(), Math.min(30000, 800 * 2 ** this.#tries++)); };
+    w.onerror = () => {};
   }
 }
 
