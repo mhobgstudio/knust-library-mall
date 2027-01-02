@@ -667,7 +667,7 @@ function frame(t, f) {
 /* ---------- small helpers ---------- */
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
 save.cash ??= 50; save.done ??= {}; let fed = 0; const pay = (n, why) => { save.cash = Math.max(0, save.cash + n); store(); toast((n > 0 ? '+' : '−') + ' GH₵' + Math.abs(n), why, 2.6); };
-const HM = { walk: 0, ball: 65, sell: 88, cast: 96, peer: 104, all: 116, rec: 116, tot: 142, wud: 142, job: 145, cls: 167, jobEnd: 181, ev: 217, lib: 218, day: 228, stand: 243, end: 251 }, hideRig = i => { if (rigs[i]) { rigs[i].root.position.y = -50; crowd.vis[i] = 0; } };
+const HM = { walk: 0, ball: 65, sell: 88, cast: 96, peer: 104, all: 116, rec: 116, tot: 142, wud: 142, job: 145, cls: 167, jobEnd: 181, ev: 217, lib: 218, day: 234, stand: 249, end: 257 }, hideRig = i => { if (rigs[i]) { rigs[i].root.position.y = -50; crowd.vis[i] = 0; } };
 
 /* ---------- conversation panel ---------- */
 let dlg = null; function talkBox(who, text, opts) { $('#dlg').className = ''; document.exitPointerLock?.(); for (const k in keys) keys[k] = 0; const d = $('#dlg'); dlg = opts; d.hidden = false; d.replaceChildren(el('b', '', who), el('p', '', text), ...opts.map(([t, f], i) => { const b = el('button', i ? 'q' : '', t), kb = el('kbd', '', i + 1); b.prepend(kb); b.onclick = () => pickOpt(i); return b; })); d.querySelector('button')?.focus(); shareOut(who, text); }

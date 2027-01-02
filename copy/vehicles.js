@@ -34,8 +34,12 @@ function ride(c) { // height, pitch and lean from the ground under the wheels; c
   c.g.position.set(c.x, c.ly + m + Math.max(0, hillH(c.x, c.z) - m), c.z); c.g.rotation.set(-Math.atan2(up, t.wb), c.yaw, Math.atan2(l - q, 2 * b), 'YXZ'); c.g.updateMatrix();
 }
 const leanA = new THREE.Matrix4(), leanB = new THREE.Matrix4();
+function tuckLegs(R, t) { // in a low car the knees come up a little and the shins reach forward, so that the feet rest on its floor and never below it
+  const D = R.hip.position.y + t.seat[2] - .02 - t.lo - .05, u = Math.min(1, (.52 - D) / .43); if (t.slim || u <= 0) return; const e = .5 * u, w = -Math.acos(Math.max(.02, Math.min(.995, (D + .43 * Math.sin(e) - .1 * u) / .49)));
+  for (const k of ['L', 'R']) { R['th' + k].rotation.x = -1.5 - e; R['sh' + k].rotation.x = w + 1.5 + e; }
+}
 function leanRig(R, c) { // somebody sitting in a vehicle leans with it; the land's own lift, which their figure still gets, is taken off again
-  if (c.t.fly) return; const o = R.root; o.updateMatrix(); leanA.makeRotationY(c.yaw).setPosition(c.x, c.ly, c.z).invert(); leanB.copy(c.g.matrix).multiply(leanA).multiply(o.matrix);
+  tuckLegs(R, c.t); if (c.t.fly) return; const o = R.root; o.updateMatrix(); leanA.makeRotationY(c.yaw).setPosition(c.x, c.ly, c.z).invert(); leanB.copy(c.g.matrix).multiply(leanA).multiply(o.matrix);
   const e = leanB.elements, x = e[12], z = e[14], u = (hillH(x + .4, z) - hillH(x - .4, z)) / .8, w = (hillH(x, z + .4) - hillH(x, z - .4)) / .8; for (const i of [0, 4, 8]) e[i + 1] -= u * e[i] + w * e[i + 2]; e[13] -= hillH(x, z); o.matrix.copy(leanB); o.matrixAutoUpdate = false; o.matrixWorldNeedsUpdate = true;
 }
 const prof = (p, z) => { if (z <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (z <= p[i][0]) { const t = (z - p[i - 1][0]) / (p[i][0] - p[i - 1][0]), s = t * t * (3 - 2 * t); return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (s * .5 + t * .5); } return p[p.length - 1][1]; };

@@ -73,7 +73,7 @@ function jobTick(c, dt) {
 function jobSay(c, w, t) { const l = LIFE.say[w.job], x = t || l[(w.said++ + w.i) % l.length]; w.talk = 2.5 + x.length * .06; c.say(w, x, w.id, w.f); return x; }
 /* ---------- a class in session, when you walk into a lecture room during lectures ---------- */
 function classTick(c, dt) {
-  const b = c.inB(), P = c.P, h = c.hour(), on = b && !P.car && ((h > 7.5 && h < 12) || (h > 13.5 && h < 16)) && !b?.o?.kids && !/islamic|mosque|masjid|church|hall$|preschool|library|hospital|museum|canteen|mall/i.test(b.o?.name || ''), S = LIFE.cls;
+  const b = c.inB(), P = c.P, h = c.hour(), on = b && !P.car && ((h > 7.5 && h < 12) || (h > 13.5 && h < 16)) && !b?.o?.kids && !b?.E?.mcp && !/islamic|mosque|masjid|church|hall$|preschool|library|hospital|museum|canteen|mall/i.test(b.o?.name || ''), S = LIFE.cls;
   if (S && (!on || S.b !== b || Math.abs(S.y - P.y) > 2 || Math.hypot(S.x - P.x, S.z - P.z) > 40)) { for (const s of S.l) c.hideRig(s.i); c.hideRig(S.w.i); LIFE.cls = null; return; }
   if (on && !S && (LIFE.clsT = (LIFE.clsT || 0) - dt) < 0) {
     LIFE.clsT = 1.5; const lift = b.S.lift || 0, near = (b.E?.ch || []).filter(q => { const [x, z] = b.S.w(q[0], q[2]); return Math.abs(q[1] + lift - P.y) < 1.2 && Math.hypot(x - P.x, z - P.z) < 16; }), by = new Map(); for (const q of near) { const k = Math.round(((q[3] % 6.283) + 6.283) % 6.283 / .4); by.set(k, [...(by.get(k) || []), q]); }
