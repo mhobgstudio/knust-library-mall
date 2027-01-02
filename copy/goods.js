@@ -1,1 +1,1 @@
-const GOODS = [], goodsPage = () => {};
+const GOODS = [], goodsPage = () => {}, goodsNear = () => false;
