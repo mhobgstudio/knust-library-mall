@@ -3,7 +3,7 @@
    moves the player to the start of the same tunnel, which stands EXPO.Y metres above the department, where nobody can see it. The hall exists only while somebody is in it.
    FREELY INVENTED: the hall, its plan and all models (simplified teaching models). The words come from the Unit's two newsletters (expo-text.js). Photographs and pages in mcp/ are the newsletters' own, hung at the owner's request.
    Coordinates of the hall: x from the portal (0) through the tunnel (14) to the end wall (78), z from -20 (left, 2025) to 20 (right, 2026). Heights count from the hall's floor. */
-const EXPO = { in: false, Y: 100, L: 78, W: 20, H: 7.6, T: 14, lab: -19.09, wide: 0, panels: [], shows: [], live: [], mats: {}, flash: 0 };
+const EXPO = { in: false, Y: 100, L: 78, W: 20, H: 7.6, T: 14, lab: -19.09, wide: 0, panels: [], shows: [], live: [], mats: {}, flash: 0, clock: { value: 0 } };
 const EV = {}; // what the game (a module) lends: player, camera, lights, messages
 const exMat = (k, o, T = THREE.MeshLambertMaterial) => EXPO.mats[k] ||= Object.assign(new T(o), { defines: { ...(T === THREE.MeshStandardMaterial ? { STANDARD: '' } : {}), NO_HILL: 1 } });
 const EX_COL = { wall: '#f1f2ef', floor: '#8f979c', line: '#c9ced0', dark: '#16222e', ceil: '#14263a', oak: '#a97f52', ped: '#e4e7e8', steel: '#8b949b', gold: '#d9a53a', red: '#c8402f', blue: '#2f6fc0', teal: '#1c7f86', olive: '#7f9130', sand: '#cdb07a', clay: '#8d5a3a', green: '#3f8f4a', black: '#1b1d20', white: '#ffffff' };
@@ -14,20 +14,26 @@ const exGlow = (c, o = {}) => exMat('glow' + c + JSON.stringify(o), { color: c, 
 const EX_TUN = `
 vec3 exTunnel(vec3 p) { float s = clamp(p.x / 14., 0., 1.), n = 12. * log(1. + s * 23.) / log(24.), f = abs(fract(n) - .5) * 2., w = fwidth(n) * 2.; w = min(w, .5); float ring = smoothstep(.86 - w, .9 + w, f);
   float e = p.y < .02 ? .55 : 1.; vec3 a = mix(vec3(.010, .022, .07), vec3(.02, .16, .2), s), b = mix(vec3(.12, .5, .95), vec3(.75, .95, 1.), s); return mix(a * (.8 + .4 * p.y / 3.), b, ring * e) + vec3(.05, .09, .1) * s * s; }`;
+/* The way in and out: a swirling blue portal. p runs over the picture plane, the oval is 1.17 m wide to each side and 1.34 m high from its middle. */
 const EX_PORTAL = `
-vec3 exInto(vec3 o, vec3 d) { // through the portal into tunnel and hall; o on the plane, x forward, z to the right
-  float t = 1e9; vec4 q = vec4((1.2 + .3 * o.x - o.z) / (d.z - .3 * d.x), (-1.2 - .3 * o.x - o.z) / (d.z + .3 * d.x), -o.y / d.y, (2.6 + .28 * o.x - o.y) / (d.y - .28 * d.x)); for (int i = 0; i < 4; i++) if (q[i] > 1e-4) t = min(t, q[i]);
-  vec3 p = o + d * t; if (p.x < 14.) return exTunnel(p); p = o + d * ((14. - o.x) / d.x);
-  float u = 1e9; vec4 r = vec4(-p.y / d.y, (7.6 - p.y) / d.y, ((d.z > 0. ? 20. : -20.) - p.z) / d.z, (78. - p.x) / d.x); int h = 0; for (int i = 0; i < 4; i++) if (r[i] > 1e-4 && r[i] < u) { u = r[i]; h = i; } p += d * u;
-  if (h == 0) return vec3(.27, .31, .33); if (h == 1) return mix(vec3(.007, .02, .042), vec3(.9), step(.93, abs(fract(p.x / 6.) - .5) * 2.) * step(abs(p.z), 12.)); if (h == 3) return abs(p.z) < 5. && p.y > .3 && p.y < 7.3 ? vec3(.02, .1, .2) : vec3(.72);
-  return p.y < 4.2 && p.y > .7 && fract(p.x / 3.4) > .2 ? vec3(.5, .62, .62) : vec3(.8); }
-vec3 exLab(vec3 o, vec3 d) { // back into the laboratory
-  float u = 1e9; vec4 r = vec4(-o.y / d.y, (3.3 - o.y) / d.y, ((d.z > 0. ? 4.3 : -4.3) - o.z) / d.z, (8.8 - o.x) / d.x); int h = 0; for (int i = 0; i < 4; i++) if (r[i] > 1e-4 && r[i] < u) { u = r[i]; h = i; } vec3 p = o + d * u;
-  if (h == 0) return vec3(.3, .29, .26) * (.9 + .1 * step(.04, fract(p.x * 1.6)) * step(.04, fract(p.z * 1.6))); if (h == 1) return vec3(.8); if (h == 2) return p.y > .75 && p.y < 1.25 && fract(p.x / 1.15) > .4 ? vec3(.03) : vec3(.68, .62, .48);
-  return p.y < 2.1 && (abs(p.z - 3.) < .46 || abs(p.z + 3.4) < .46) ? vec3(.55, .75, .95) : p.y > 1. && p.y < 2.6 && abs(p.z) < 2.3 ? vec3(.5, .7, .9) : vec3(.68, .62, .48); }`;
-function exPortalMat(back) { const m = new THREE.MeshBasicMaterial({ color: 0xffffff }); if (back) m.defines = { NO_HILL: 1 }; m.customProgramCacheKey = () => 'expo' + (back ? 1 : 0);
-  m.onBeforeCompile = s => { s.vertexShader = 'varying vec3 vExP, vExC;\n' + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>\nvec3 exC = cameraPosition;\n#ifndef NO_HILL\nexC.y -= hillY(modelMatrix[3].xz);\n#endif\nvExP = position; vExC = (inverse(modelMatrix) * vec4(exC, 1.)).xyz;`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vExP, vExC;' + EX_TUN + EX_PORTAL).replace('#include <map_fragment>', `vec3 exD = normalize(vExP - vExC); diffuseColor.rgb = ${back ? 'exLab' : 'exInto'}(vec3(0., vExP.y, vExP.x), vec3(max(1e-4, -exD.z), exD.y, exD.x) + 1e-6);`); }; return m; }
+uniform float exT;
+float exN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1., 0.), vec2(127.1, 311.7)), dot(i + vec2(0., 1.), vec2(127.1, 311.7)), dot(i + 1., vec2(127.1, 311.7)))) * 43758.5); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
+float exF(vec2 p) { return .55 * exN(p) + .29 * exN(p * 2.1 + 7.3) + .16 * exN(p * 4.3 + 3.1); }
+vec4 exSwirl(vec2 p) { // colour, and how much of it covers the wall
+  vec2 q = vec2(p.x / 1.17, (p.y - 1.4) / 1.34); float r = length(q), a = atan(q.y, q.x), c = cos(a), s = sin(a);
+  float edge = 1. + .05 * (exN(vec2(c, s) * 3.2 + exT * .7) - .5) * 2. + .022 * sin(a * 7. - exT * 2.6), d = edge - r;
+  float w = 5.2 * pow(max(0., 1. - r), 1.25) + exT * .85 - 1.5 * r, cw = cos(w), sw = sin(w); vec2 k = mat2(cw, sw, -sw, cw) * q; // the nearer to the middle, the further turned
+  float arms = .5 + .5 * sin(a * 3. + 9. * sqrt(r + .02) - exT * 2.1 + 3.2 * exF(k * 2.6)), n = .52 * arms + .62 * exF(k * 3.4 + vec2(0., exT * .12)) - .08;
+  vec3 col = vec3(.01, .07, .36); col = mix(col, vec3(.015, .2, .78), smoothstep(.28, .33, n)); col = mix(col, vec3(.03, .42, 1.), smoothstep(.45, .5, n)); col = mix(col, vec3(.2, .74, 1.), smoothstep(.62, .66, n)); col = mix(col, vec3(.72, .96, 1.), smoothstep(.78, .82, n));
+  col = mix(vec3(.85, .98, 1.), col, smoothstep(.0, .17 + .05 * exN(k * 5.), r)); // bright eye
+  float fleck = smoothstep(.83, .87, exN(k * 15.)) * smoothstep(.25, .7, r); col = mix(col, vec3(.75, .97, 1.), fleck);
+  col = mix(col, vec3(.35, .85, 1.), smoothstep(.13, .1, d)); col = mix(col, vec3(.9, 1., 1.), smoothstep(.055, .03, d)); // rim
+  float halo = .62 * exp(-max(0., -d) * 9.) * smoothstep(-.42, -.1, d); return d > 0. ? vec4(col, 1.) : vec4(.05, .45, 1., halo); }`;
+function exPortalMat(back) { const m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: !back, depthWrite: !!back, toneMapped: false }); if (back) m.defines = { NO_HILL: 1 }; m.customProgramCacheKey = () => 'expo' + (back ? 1 : 0);
+  m.onBeforeCompile = s => { s.uniforms.exT = EXPO.clock; s.vertexShader = 'varying vec3 vExP;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvExP = position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vExP;' + EX_PORTAL).replace('#include <map_fragment>', back ? 'vec4 exC = exSwirl(vExP.xy * 1.12); diffuseColor.rgb = mix(vec3(.008, .03, .1), exC.rgb, exC.a);' : 'diffuseColor = exSwirl(vExP.xy); if (diffuseColor.a < .01) discard;'); }; return m; }
+// its light on the floor of the laboratory
+function exFloorGlow() { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), q = g.createRadialGradient(64, 64, 4, 64, 64, 64); q.addColorStop(0, 'rgba(70,170,255,.55)'); q.addColorStop(1, 'rgba(30,110,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); }
 const exTunnelMat = () => EXPO.mats.tunnel ||= (() => { const m = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }); m.defines = { NO_HILL: 1 }; m.customProgramCacheKey = () => 'expoT'; m.onBeforeCompile = s => { s.vertexShader = 'varying vec3 vExP;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvExP = position;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vExP;' + EX_TUN).replace('#include <map_fragment>', 'diffuseColor.rgb = exTunnel(vExP);'); }; return m; })();
 
 /* ---------- drawing the panels ---------- */
@@ -202,7 +208,7 @@ function expoStep(inn) { // through the doorway; steps and the way one looks sta
 }
 const expoWhere = () => { const [x, z] = expoL(); let b = null; for (const p of EXPO.panels) { const d = Math.hypot(p.x - x, p.z - z); if (!b || d < b[0]) b = [d, p.bay]; } return b && b[0] < 7 ? 'MCP exhibition: ' + EXPO_BAYS.find(q => q[0] === b[1])[1] : 'MCP exhibition'; };
 function expoTick(dt) {
-  if (!EXPO.S) return; if (EXPO.wide > .05) EXPO.wide *= Math.exp(-dt * 3.2); else EXPO.wide = 0; if (!EV.playing || EV.P.busy) return;
+  if (!EXPO.S) return; EXPO.clock.value = (EXPO.clock.value + dt * (EV.calmMove ? .25 : 1)) % 3600; if (EXPO.wide > .05) EXPO.wide *= Math.exp(-dt * 3.2); else EXPO.wide = 0; if (!EV.playing || EV.P.busy) return;
   if (!EXPO.in) { if (EV.P.car || Math.abs(EV.P.y - EXPO.y) > .8) return; const S = EXPO.P, dx = EV.P.x - S.x, dz = EV.P.z - S.z; if (dx * dx + dz * dz > 3600) return; const c = Math.cos(S.rot), s = Math.sin(S.rot), lx = dx * c - dz * s, lz = dx * s + dz * c; if (Math.abs(lx - EXPO.lab) < 1.15 && lz > 11.05 && lz < 11.9) expoStep(true); return; }
   if (EV.P.car || EV.P.y < EXPO.Y - 50) return expoOpen(false); const [x, z] = expoL(); if (x < .42) return expoStep(false);
   EV.sun.intensity = 1.1; EV.sun.color.set(0xffffff); EV.sun.userData.dir.set(.34, .86, .38); EV.hemi.intensity = 2.3; EV.hemi.color.set(0xf4f9ff); EV.hemi.groundColor.set(0xaab4bc); EV.scene.fog.near = 200; EV.scene.fog.far = 600; // the hall has its own light, day and night
